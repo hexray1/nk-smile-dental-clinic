@@ -1,0 +1,166 @@
+/* ============================================================
+   NK SMILE AND PROFILE DENTAL CLINIC & ORTHODONTIC CENTER
+   Lane 01 — Design Tokens v1.0 · 2030 Art Direction
+   Identity: "Triplicane Pearl / Marina Teal / Obsidian"
+   Chennai coastal clinical luxury — NOT Indurkar violet.
+   Rule: one accent. No gradient flood. No generator look.
+   ============================================================ */
+
+:root {
+  /* ---- 1. COLOR — restrained triad + neutrals ---- */
+  /* Obsidian ink (text / dark surfaces) — deep sea-black, warm-neutral */
+  --ink-950: #071418;
+  --ink-900: #0B1E24;
+  --ink-800: #12303A;
+  --ink-700: #1C4452;
+  --ink-500: #4A6B76;
+  --ink-400: #6E8B94;
+  --ink-300: #9AB4BC;
+
+  /* Pearl (light surfaces) — warm ivory-pearl, never pure white */
+  --pearl-50:  #FCFBF7;
+  --pearl-100: #F7F4EC;
+  --pearl-200: #EFE9DC;
+  --pearl-300: #E3DACA;
+  --pearl-line: #DDD3BF;
+
+  /* Marina Teal — THE single accent (Chennai coast, clinical calm) */
+  --teal-700: #075E63;
+  --teal-600: #0A7478;   /* primary action */
+  --teal-500: #0E8C8F;   /* hover / focus */
+  --teal-400: #2FA8A6;
+  --teal-100: #D9EFEC;   /* tint wash, sparing */
+  --teal-50:  #EDF6F4;
+
+  /* Brass micro-accent — hairlines, numerals, stars ONLY (≤2% of surface) */
+  --brass-600: #9A7B2D;
+  --brass-500: #B8933F;
+  --brass-100: #F3EAD2;
+
+  /* Semantic */
+  --bg: var(--pearl-50);
+  --bg-raised: #FFFFFF;
+  --bg-dark: var(--ink-950);
+  --bg-dark-raised: var(--ink-900);
+  --text: var(--ink-950);
+  --text-muted: var(--ink-500);
+  --text-on-dark: var(--pearl-50);
+  --text-on-dark-muted: #A9C2C8;
+  --accent: var(--teal-600);
+  --accent-hover: var(--teal-700);
+  --on-accent: #FFFFFF;
+  --line: var(--pearl-line);
+  --line-dark: rgba(247, 244, 236, 0.14);
+  --success: #177245;
+  --danger: #B3261E;
+  --focus-ring: 0 0 0 3px rgba(14, 140, 143, 0.35);
+
+  /* ---- 2. TYPOGRAPHY — editorial display + grotesque ---- */
+  /* Display: Fraunces (variable, optical sizing) — licence-grade editorial.
+     Body/UI: "Inter Tight" grotesque. Tamil: "Noto Sans Tamil" fallback chain.
+     Mono for HUD numerals/labels: "IBM Plex Mono" / ui-monospace. */
+  --font-display: "Fraunces", "Noto Serif Tamil", Georgia, serif;
+  --font-sans: "Inter Tight", "Inter", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-tamil: "Noto Sans Tamil", "Inter Tight", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Fluid type scale — clamp(min, vw, max), perfect fit 360→1920 */
+  --fs-hero:    clamp(2.75rem, 1.6rem + 5.2vw, 6.5rem);   /* 44 → 104 */
+  --fs-display: clamp(2.25rem, 1.5rem + 3.4vw, 4.5rem);   /* 36 → 72  */
+  --fs-h1:      clamp(2rem,    1.45rem + 2.6vw, 3.5rem);  /* 32 → 56  */
+  --fs-h2:      clamp(1.625rem,1.25rem + 1.7vw, 2.5rem);  /* 26 → 40  */
+  --fs-h3:      clamp(1.25rem, 1.08rem + 0.8vw, 1.625rem);/* 20 → 26  */
+  --fs-lede:    clamp(1.125rem,1.02rem + 0.5vw, 1.375rem);/* 18 → 22  */
+  --fs-body:    clamp(1rem,    0.96rem + 0.2vw, 1.125rem);/* 16 → 18  */
+  --fs-small:   0.875rem;
+  --fs-caption: 0.75rem;
+  --fs-hud:     0.6875rem; /* 11px mono HUD labels, letter-spaced */
+
+  --lh-hero: 0.98;
+  --lh-display: 1.02;
+  --lh-heading: 1.12;
+  --lh-body: 1.65;
+  --ls-display: -0.02em;
+  --ls-hud: 0.18em;
+  --ls-eyebrow: 0.22em;
+
+  /* ---- 3. SPACING — 4pt base, fluid section rhythm ---- */
+  --sp-1: 0.25rem; --sp-2: 0.5rem;  --sp-3: 0.75rem; --sp-4: 1rem;
+  --sp-5: 1.25rem; --sp-6: 1.5rem;  --sp-8: 2rem;    --sp-10: 2.5rem;
+  --sp-12: 3rem;   --sp-16: 4rem;   --sp-20: 5rem;   --sp-24: 6rem;
+  --section-y: clamp(4.5rem, 3rem + 7vw, 10rem);   /* 72 → 160 */
+  --section-y-sm: clamp(3rem, 2.25rem + 4vw, 6rem);
+  --gutter: clamp(1.25rem, 0.75rem + 3.5vw, 4rem); /* 20 → 64 */
+  --stack-gap: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+
+  /* ---- 4. LAYOUT — perfect-fit containers ---- */
+  --container: 1440px;        /* max content width */
+  --container-wide: 1680px;   /* hero / gallery bleed */
+  --measure: 68ch;            /* prose max */
+  --measure-narrow: 52ch;
+  --header-h: clamp(4rem, 3.6rem + 1.2vw, 5.25rem);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---- 5. HUD / SPATIAL GLASS SYSTEM ---- */
+  /* Glass only over photography/dark; never glass-on-glass stacks >1 deep */
+  --glass-bg: rgba(11, 30, 36, 0.42);
+  --glass-bg-light: rgba(252, 251, 247, 0.72);
+  --glass-border: rgba(247, 244, 236, 0.22);
+  --glass-border-light: rgba(11, 30, 36, 0.10);
+  --glass-blur: blur(18px) saturate(1.25);
+  --glass-shadow: 0 24px 60px rgba(7, 20, 24, 0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+  --card-shadow: 0 1px 2px rgba(7,20,24,0.05), 0 12px 32px rgba(7,20,24,0.07);
+  --card-shadow-hover: 0 2px 4px rgba(7,20,24,0.06), 0 24px 48px rgba(7,20,24,0.12);
+  --hairline: 1px solid var(--line);
+  --hairline-dark: 1px solid var(--line-dark);
+
+  /* ---- 6. MOTION — cinematic, max smoothness ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-cine: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.4, 0.4, 1); /* micro-interactions only */
+  --dur-micro: 180ms;
+  --dur-ui: 320ms;
+  --dur-reveal: 900ms;
+  --dur-hero: 1400ms;
+  --dur-page: 640ms;
+  --stagger: 70ms;
+  --reveal-y: 28px;
+  --parallax-max: 48px; /* hard cap — subtle, never seasick */
+
+  /* ---- 7. Z-INDEX LADDER ---- */
+  --z-base: 0; --z-raised: 10; --z-sticky: 40; --z-header: 60;
+  --z-overlay: 80; --z-modal: 100; --z-preloader: 200; --z-toast: 220;
+}
+
+/* Dark section scope — opt-in per section, not global dark mode */
+.section-dark {
+  --bg: var(--bg-dark);
+  --text: var(--text-on-dark);
+  --text-muted: var(--text-on-dark-muted);
+  --line: var(--line-dark);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+/* ---- Breakpoint contract (mobile-first, min-width) ----
+   360  small phone (floor — design & QA at 360 first)
+   480  large phone
+   768  tablet portrait
+   1024 tablet landscape / small laptop
+   1280 laptop
+   1440 desktop (container caps here)
+   1920 large desktop (gutters grow, content does NOT stretch)
+   Media queries cannot read var(); use these literal values. */
+
+/* Reduced motion: kill parallax/preloader theatre, keep opacity fades */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-reveal: 1ms; --dur-hero: 1ms; --dur-page: 1ms;
+    --reveal-y: 0px; --parallax-max: 0px; --stagger: 0ms;
+  }
+}

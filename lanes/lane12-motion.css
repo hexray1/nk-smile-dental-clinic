@@ -1,0 +1,241 @@
+/* ════════════════════════════════════════════════════════════════════
+   NK SMILE · LANE 07/50 — UNIFIED MOTION SYSTEM (2030)
+   One token set · one rAF ticker (JS) · translate/scale/opacity ONLY — FLAT 2D ONLY, NO rotate (Sir, 24 Dec 11:18 IST).
+   Replaces motion parts of lanes 02/03/04/05. Load AFTER site.css
+   during migration; after old blocks are deleted it stands alone.
+   Content is NEVER hidden without JS: every hidden initial state is
+   gated behind html.m7-on (set by the inline head snippet / JS).
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Cross-document page transition (Chrome/Edge; harmless elsewhere).
+   Fallback wipe is JS-driven (.m7-wipe) — never both at once. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: m7-vt-out .32s cubic-bezier(.76,0,.24,1) both; }
+::view-transition-new(root) { animation: m7-vt-in  .46s cubic-bezier(.16,1,.3,1) both; }
+@keyframes m7-vt-out { to   { opacity: 0; transform: translateY(-14px) scale(.997); } }
+@keyframes m7-vt-in  { from { opacity: 0; transform: translateY(18px); } }
+
+:root{
+  /* — single source of truth (kills --ease-*/--nk-ease/--dur drift) — */
+  --m7-ease:      cubic-bezier(.16,1,.3,1);    /* expo-out: reveals, hero */
+  --m7-ease-soft: cubic-bezier(.22,1,.36,1);   /* UI, dock, drawer        */
+  --m7-ease-io:   cubic-bezier(.76,0,.24,1);   /* curtains, wipe          */
+  --m7-ease-spring:cubic-bezier(.34,1.45,.4,1);/* micro only, never layout*/
+  --m7-d-micro:180ms; --m7-d-ui:340ms; --m7-d-reveal:880ms;
+  --m7-d-hero:1200ms; --m7-d-page:420ms; --m7-stagger:72ms;
+  --m7-reveal-y:30px; --m7-reveal-x:40px; --m7-parallax-max:44px;
+  --m7-accent:var(--teal-500,#0E8C8F);
+  --m7-ink:var(--ink-950,#071418);
+  --m7-pearl:var(--pearl-50,#FCFBF7);
+  --m7-z-progress:90; --m7-z-dock:110; --m7-z-cursor:300;
+  --m7-z-wipe:190;    --m7-z-preloader:200;
+}
+/* Lite tier (JS: save-data / weak CPU / fps watchdog) — same design,
+   shorter travel, no theatre. Set via html.m7-lite. */
+html.m7-lite{ --m7-d-reveal:520ms; --m7-d-hero:700ms; --m7-stagger:40ms;
+  --m7-reveal-y:14px; --m7-reveal-x:14px; --m7-parallax-max:0px; }
+
+html{ scroll-behavior:auto; }                 /* JS glide owns anchors */
+html.m7-native-smooth{ scroll-behavior:smooth; } /* lite/no-wheel mode */
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto!important; } }
+
+/* ── 1 · FAST PRELOADER ─────────────────────────────────────────────
+   Real-ready exit (JS), 320ms floor / 900ms ceiling, session-skip.
+   Bar is scaleX (compositor), never width. Curtains split apart.   */
+.m7-preloader{position:fixed;inset:0;z-index:var(--m7-z-preloader);
+  display:grid;place-items:center;color:var(--m7-pearl);pointer-events:auto}
+html.m7-seen .m7-preloader,html.m7-reduced .m7-preloader{display:none}
+.m7-preloader__curtain{position:absolute;top:0;bottom:0;width:50.5%;
+  background:radial-gradient(120% 90% at 50% 0%,#0B1E24,var(--m7-ink) 68%);
+  transition:transform .58s var(--m7-ease-io)}
+.m7-preloader__curtain--l{left:0}.m7-preloader__curtain--r{right:0}
+.m7-preloader.is-done{pointer-events:none}
+.m7-preloader.is-done .m7-preloader__curtain--l{transform:translateX(-101%)}
+.m7-preloader.is-done .m7-preloader__curtain--r{transform:translateX(101%)}
+.m7-preloader__core{position:relative;z-index:2;text-align:center;
+  transition:opacity .26s ease,transform .4s var(--m7-ease)}
+.m7-preloader.is-done .m7-preloader__core{opacity:0;transform:translateY(-12px) scale(.98)}
+.m7-preloader__word{font-family:var(--font-display,Georgia,serif);
+  font-size:clamp(28px,5vw,42px);letter-spacing:.34em;text-indent:.34em;
+  animation:m7-rise .7s var(--m7-ease) both}
+.m7-preloader__word em{font-style:normal;color:var(--m7-accent)}
+.m7-preloader__sub{margin-top:8px;font-size:12px;letter-spacing:.28em;opacity:.55;
+  animation:m7-rise .7s .1s var(--m7-ease) both}
+.m7-preloader__bar{position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:rgba(252,251,247,.12);z-index:2;overflow:hidden}
+.m7-preloader__bar i{display:block;height:100%;background:var(--m7-accent);
+  transform:scaleX(0);transform-origin:0 50%}
+.m7-preloader__skip{position:absolute;right:20px;bottom:18px;z-index:3;
+  font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(252,251,247,.6);padding:10px 14px;border:1px solid rgba(252,251,247,.22);
+  border-radius:999px;background:none;cursor:pointer;
+  transition:opacity .25s ease,transform .25s var(--m7-ease)}
+.m7-preloader__skip:hover,.m7-preloader__skip:focus-visible{color:var(--m7-pearl);transform:translateY(-1px)}
+@keyframes m7-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ── 2 · PAGE-TRANSITION WIPE (fallback where View Transitions absent)
+   420ms cover → navigate. Old wipe cost ~640ms+; this never traps.  */
+.m7-wipe{position:fixed;inset:0;z-index:var(--m7-z-wipe);display:flex;pointer-events:none}
+.m7-wipe i{flex:1;background:var(--m7-ink);transform:scaleY(0);transform-origin:top;
+  transition:transform var(--m7-d-page) var(--m7-ease-io)}
+.m7-wipe i:nth-child(2){transition-delay:45ms;background:#0B1E24}
+.m7-wipe i:nth-child(3){transition-delay:90ms}
+.m7-wipe.is-covering{pointer-events:auto}
+.m7-wipe.is-covering i{transform:scaleY(1);transform-origin:bottom}
+.m7-wipe.is-revealing i{transform:scaleY(0);transform-origin:top}
+.m7-wipe__mark{position:absolute;inset:0;display:grid;place-items:center;
+  color:var(--m7-pearl);letter-spacing:.4em;text-indent:.4em;font-size:14px;
+  opacity:0;transition:opacity .24s ease}
+.m7-wipe.is-covering .m7-wipe__mark{opacity:1;transition-delay:.22s}
+
+/* ── 3 · SCROLL PROGRESS — scaleX only (old JS wrote width % = paint) */
+.m7-progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:var(--m7-z-progress);
+  background:var(--m7-accent);transform:scaleX(0);transform-origin:0 50%;
+  opacity:0;transition:opacity .4s ease;pointer-events:none}
+.m7-progress.is-on{opacity:1}
+
+/* ── 4 · SCROLL REVEALS ─────────────────────────────────────────────
+   [data-m7-reveal] / legacy [data-reveal]: up|fade|left|right|scale|mask
+   Stagger: JS sets --i per sibling group; --m7-delay for one-offs.
+   will-change exists ONLY while armed/animating; JS adds .is-settled
+   on transitionend → layer dropped (24 permanent will-changes today). */
+html.m7-on [data-m7-reveal],html.m7-on [data-reveal]{
+  opacity:0;transform:translateY(var(--m7-reveal-y));
+  transition:opacity var(--m7-d-reveal) var(--m7-ease),
+             transform var(--m7-d-reveal) var(--m7-ease);
+  transition-delay:calc(var(--i,0)*var(--m7-stagger) + var(--m7-delay,0ms));
+  will-change:opacity,transform}
+html.m7-on [data-m7-reveal="fade"],html.m7-on [data-reveal="fade"]{transform:none}
+html.m7-on [data-m7-reveal="left"],html.m7-on [data-reveal="left"]{transform:translateX(calc(var(--m7-reveal-x)*-1))}
+html.m7-on [data-m7-reveal="right"],html.m7-on [data-reveal="right"]{transform:translateX(var(--m7-reveal-x))}
+html.m7-on [data-m7-reveal="scale"],html.m7-on [data-reveal="scale"]{transform:translateY(18px) scale(.965)}
+html.m7-on [data-m7-reveal].is-in,html.m7-on [data-reveal].is-in{opacity:1;transform:none}
+html.m7-on [data-m7-reveal].is-settled,html.m7-on [data-reveal].is-settled{will-change:auto}
+/* Mask reveal for headline lines: inner rises inside overflow clip.
+   Markup: <span class="m7-mask"><span data-m7-mask>Line</span></span> */
+.m7-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+html.m7-on [data-m7-mask]{display:block;transform:translateY(112%);
+  transition:transform 1.05s var(--m7-ease);
+  transition-delay:calc(var(--i,0)*90ms + var(--m7-delay,0ms));will-change:transform}
+html.m7-on [data-m7-mask].is-in{transform:none}
+html.m7-on [data-m7-mask].is-settled{will-change:auto}
+/* Image reveal: scale-settle inside clipped frame (no clip-path anim) */
+.m7-img{overflow:hidden}
+html.m7-on .m7-img img{transform:scale(1.12);opacity:.4;
+  transition:transform 1.3s var(--m7-ease),opacity .9s ease}
+html.m7-on .m7-img.is-in img{transform:scale(1);opacity:1}
+
+/* ── 5 · PARALLAX — JS writes --m7-py (px, capped); element composes.
+   Media variant oversizes the img so edges never show.              */
+[data-m7-parallax],[data-parallax]{transform:translateY(var(--m7-py,0px))}
+.m7-parallax-media{overflow:hidden;position:relative}
+.m7-parallax-media img{width:100%;height:118%;object-fit:cover;
+  transform:translateY(var(--m7-py,0px));will-change:transform}
+html.m7-lite .m7-parallax-media img,html.m7-reduced .m7-parallax-media img{height:100%;will-change:auto}
+
+/* ── 6 · MARQUEE — JS velocity loop, pauses offscreen/hover/hidden.
+   CSS-only fallback (no JS): gentle keyframe drift, duplicated track
+   in markup required. Speed reacts to scroll velocity (JS --boost). */
+.m7-marquee{overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.m7-marquee__track{display:flex;align-items:center;gap:2.2rem;width:max-content;
+  white-space:nowrap;will-change:transform}
+html:not(.m7-on) .m7-marquee__track{animation:m7-marquee-css 36s linear infinite}
+@keyframes m7-marquee-css{to{transform:translateX(-50%)}}
+.m7-marquee:hover .m7-marquee__track{animation-play-state:paused} /* no-JS path */
+
+/* ── 7 · MAGNETIC BUTTONS — JS lerps --m7-mx/--m7-my; CSS composes so
+   hover lift/shadow from site.css is preserved, not overwritten.    */
+[data-m7-magnetic],[data-magnetic]{transform:translate(var(--m7-mx,0px),var(--m7-my,0px))}
+[data-m7-magnetic] .m7-mag-inner{display:inline-flex;align-items:center;gap:.5rem;
+  transform:translate(calc(var(--m7-mx,0px)*.45),calc(var(--m7-my,0px)*.45))}
+@media (hover:none),(pointer:coarse){[data-m7-magnetic],[data-magnetic]{transform:none}}
+
+/* ── 8 · CURSOR GLOW (desktop fine-pointer only; native cursor kept)
+   A soft teal aura + trailing ring. pointer-events:none, blend is
+   avoided (forces repaint); radial-gradient alpha does the work.    */
+.m7-cursor-glow,.m7-cursor-ring{position:fixed;top:0;left:0;z-index:var(--m7-z-cursor);
+  pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity}
+.m7-cursor-glow{width:340px;height:340px;margin:-170px 0 0 -170px;
+  background:radial-gradient(circle,rgba(14,140,143,.16) 0%,rgba(14,140,143,.05) 42%,transparent 68%);
+  transition:opacity .45s ease}
+.m7-cursor-ring{width:36px;height:36px;margin:-18px 0 0 -18px;
+  border:1.5px solid rgba(14,140,143,.75);display:grid;place-items:center;
+  transition:opacity .3s ease}
+.m7-cursor-ring__label{font-size:9px;font-weight:800;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--m7-accent);opacity:0;transition:opacity .2s ease}
+html.m7-cursor-on .m7-cursor-glow,html.m7-cursor-on .m7-cursor-ring{opacity:1}
+.m7-cursor-ring.is-hover{border-color:rgba(14,140,143,.35)} /* scale via JS var */
+.m7-cursor-ring.is-label .m7-cursor-ring__label{opacity:1}
+@media (hover:none),(pointer:coarse){.m7-cursor-glow,.m7-cursor-ring{display:none}}
+
+/* ── 9 · COUNTERS — tabular numerals: digits never jitter layout ──── */
+[data-m7-count],[data-count],[data-counter]{font-variant-numeric:tabular-nums lining-nums}
+
+/* ── 10 · STICKY MOBILE BAR (dock) ──────────────────────────────────
+   Mobile-first: full-width glass bar, safe-area aware, auto-hides on
+   scroll-down / footer / form-focus (JS .is-hidden), returns on
+   scroll-up. Desktop keeps the centred pill. Body gets bottom pad
+   on mobile so the bar never covers footer content.                 */
+.m7-dock{position:fixed;z-index:var(--m7-z-dock);left:12px;right:12px;
+  bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:stretch;gap:4px;padding:6px;border-radius:20px;
+  background:rgba(7,20,24,.86);color:var(--m7-pearl);
+  border:1px solid rgba(252,251,247,.14);
+  box-shadow:0 22px 48px -16px rgba(7,20,24,.55);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  transform:translateY(calc(140% + env(safe-area-inset-bottom,0px)));
+  transition:transform .62s var(--m7-ease)}
+.m7-dock.is-in{transform:none}
+.m7-dock.is-hidden{transform:translateY(calc(140% + env(safe-area-inset-bottom,0px)))}
+.m7-dock__item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:9px 6px;border-radius:14px;line-height:1.15;text-decoration:none;color:inherit;
+  transition:transform var(--m7-d-micro) var(--m7-ease-soft),opacity var(--m7-d-micro) ease}
+.m7-dock__item:active{transform:scale(.96)}
+.m7-dock__item small{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+.m7-dock__item b{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.m7-dock__item--book{background:var(--m7-accent);color:#fff}
+@media (min-width:861px){
+  .m7-dock{left:50%;right:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    border-radius:999px;padding:7px;transform:translate(-50%,160%)}
+  .m7-dock.is-in{transform:translate(-50%,0)}
+  .m7-dock.is-hidden{transform:translate(-50%,160%)}
+  .m7-dock__item{flex:none;flex-direction:row;gap:9px;padding:9px 18px;border-radius:999px}
+  .m7-dock__item:hover{transform:translateY(-2px)}
+}
+@media (max-width:860px){ body.m7-has-dock{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))} }
+@media (max-width:380px){.m7-dock__item small{display:none}.m7-dock__item b{font-size:12px}}
+
+/* ── 11 · MICRO PRIMITIVES (replace transition:.3s = all-props) ───── */
+.m7-lift{transition:transform var(--m7-d-ui) var(--m7-ease),opacity var(--m7-d-ui) ease}
+@media (hover:hover) and (pointer:fine){.m7-lift:hover{transform:translateY(-4px)}}
+.m7-press:active{transform:scale(.97)}
+.m7-underline{position:relative}
+.m7-underline::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1.5px;
+  background:var(--m7-accent);transform:scaleX(0);transform-origin:right;
+  transition:transform .45s var(--m7-ease)}
+.m7-underline:hover::after,.m7-underline:focus-visible::after{transform:scaleX(1);transform-origin:left}
+/* Pulse without box-shadow animation (paint): scale+fade halo ring */
+.m7-pulse{position:relative}
+.m7-pulse::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1.5px solid currentColor;opacity:0;animation:m7-pulse 2.2s ease-out infinite}
+@keyframes m7-pulse{0%{transform:scale(.55);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+:focus-visible{outline:2px solid var(--m7-accent);outline-offset:3px}
+
+/* ── 12 · REDUCED MOTION — one block, final word ────────────────────
+   Everything lands in final state instantly; nothing stays hidden.  */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;transition-delay:0ms!important}
+  html.m7-on [data-m7-reveal],html.m7-on [data-reveal],
+  html.m7-on [data-m7-mask],html.m7-on .m7-img img{opacity:1!important;transform:none!important}
+  .m7-preloader,.m7-wipe,.m7-cursor-glow,.m7-cursor-ring{display:none!important}
+  .m7-marquee__track{animation:none!important;transform:none!important}
+  [data-m7-parallax],[data-parallax],[data-m7-magnetic],[data-magnetic]{transform:none!important}
+  .m7-dock{transform:none!important} /* bar present, just not animated */
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+@media print{.m7-preloader,.m7-wipe,.m7-dock,.m7-progress,
+  .m7-cursor-glow,.m7-cursor-ring{display:none!important}
+  html.m7-on [data-m7-reveal],html.m7-on [data-reveal]{opacity:1;transform:none}}

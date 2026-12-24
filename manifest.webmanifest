@@ -1,0 +1,57 @@
+{
+  "name": "NK Smile and Profile Dental Clinic & Orthodontic Center",
+  "short_name": "NK Smile",
+  "description": "NK Smile and Profile Dental Clinic & Orthodontic Center, Triplicane, Chennai. Rated 5.0 from 308 Google reviews. Call 098408 62273.",
+  "lang": "en-IN",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050A18",
+  "theme_color": "#050A18",
+  "categories": [
+    "health",
+    "medical"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book appointment",
+      "url": "/appointment.html"
+    },
+    {
+      "name": "Call the clinic",
+      "url": "/contact.html"
+    },
+    {
+      "name": "Treatments",
+      "url": "/treatments.html"
+    }
+  ]
+}

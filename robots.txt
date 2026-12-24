@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /lanes/
+Disallow: /lanes50/
+
+Sitemap: https://nk-smile-dental-clinic.vercel.app/sitemap.xml

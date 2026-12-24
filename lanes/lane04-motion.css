@@ -1,0 +1,363 @@
+/* ============================================================================
+   NK SMILE — LANE 04/12 · SMOOTH SCROLL / CHOREOGRAPHY (2030 cinematic)
+   ----------------------------------------------------------------------------
+   Contract (see lane04.md for the full API):
+   • Content is VISIBLE with no JS. Every hidden initial state is gated behind
+     html[data-motion="on"], which only JS (or the tiny inline head snippet in
+     lane04.md) sets. No JS / JS error / reduced-motion  =>  final state.
+   • Animations touch transform + opacity ONLY (single exception: the SVG
+     rating-ring stroke-dashoffset, one small element). No width/height/top/
+     left/filter animation anywhere => compositor-only, 60fps.
+   • Signature ease everywhere: expo.out  cubic-bezier(.16, 1, .3, 1).
+   • Lite mode: html.is-lite (auto-detected mid-tier Android, or forced).
+   • Load order: this file in <head>; lane04-motion.js deferred before </body>
+     (or in head with defer). No dependencies. No webfonts. ~zero layout cost.
+   ============================================================================ */
+
+:root {
+  --ease-expo: cubic-bezier(.16, 1, .3, 1);      /* expo.out — the house ease */
+  --ease-expo-soft: cubic-bezier(.22, 1, .36, 1);
+  --dur-reveal: 1100ms;
+  --dur-mask: 1250ms;
+  --dur-img: 1400ms;
+  --dur-bar: 1300ms;
+  --dur-ring: 1600ms;
+  --reveal-y: 42px;          /* travel distance, "up" reveal   */
+  --reveal-x: 48px;          /* travel distance, side reveals  */
+  --stagger-step: 90ms;      /* overridden per-parent by JS    */
+  --hud-size: 8px;
+  --progress-h: 3px;
+  --motion-accent: var(--accent, #0A7478); /* inherits Lane-1 tokens.css --accent */
+  --motion-ink: currentColor;
+}
+
+/* Native smooth anchors only when our JS lerp is NOT driving (lite / no-JS
+   anchor jumps stay instant under reduced-motion, handled below). */
+html.is-lite { scroll-behavior: smooth; } /* lite: native smooth anchors, no JS lerp */
+
+/* ============================================================================
+   1 · SCROLL PROGRESS  —  <div class="scroll-progress" aria-hidden="true"></div>
+   JS writes --scroll-p (0..1) on <html> inside the shared rAF ticker.
+   ============================================================================ */
+.scroll-progress {
+  position: fixed; inset: 0 auto auto 0; z-index: 1200;
+  width: 100%; height: var(--progress-h);
+  background: var(--motion-accent);
+  transform: scaleX(var(--scroll-p, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+  opacity: 0; transition: opacity .45s var(--ease-expo);
+}
+html[data-motion="on"] .scroll-progress { opacity: 1; }
+
+/* ============================================================================
+   2 · REVEAL  —  [data-reveal] / [data-reveal="up|fade|left|right|scale"]
+   Stagger: parent [data-stagger="90"] => children get --i = 0,1,2…
+   One-off delay: style="--delay:200ms"  (or data-delay="200", JS maps it).
+   Once-only by default; data-reveal-repeat re-arms when it leaves view.
+   ============================================================================ */
+html[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--dur-reveal) var(--ease-expo),
+    transform var(--dur-reveal) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger-step) + var(--delay, 0ms));
+  will-change: opacity, transform;
+}
+html[data-motion="on"] [data-reveal],
+html[data-motion="on"] [data-reveal="up"]    { transform: translate3d(0, var(--reveal-y), 0); }
+html[data-motion="on"] [data-reveal="fade"]  { transform: none; }
+html[data-motion="on"] [data-reveal="left"]  { transform: translate3d(calc(var(--reveal-x) * -1), 0, 0); }
+html[data-motion="on"] [data-reveal="right"] { transform: translate3d(var(--reveal-x), 0, 0); }
+html[data-motion="on"] [data-reveal="scale"] { transform: translate3d(0, 26px, 0) scale(.965); }
+
+html[data-motion="on"] [data-reveal].is-in {
+  opacity: 1; transform: translate3d(0, 0, 0) scale(1);
+}
+/* JS adds .is-settled after the transition => drop the compositor layer. */
+[data-reveal].is-settled { will-change: auto; }
+
+/* Card lift composes AFTER reveal settles (transform is free again). */
+html[data-motion="on"] [data-lift].is-settled {
+  transition: transform .7s var(--ease-expo), opacity .7s var(--ease-expo);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion="on"] [data-lift].is-settled:hover {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+/* ============================================================================
+   3 · MASK REVEAL (headline lines)  —  transform-only, no clip-path/filter
+     <span class="mask" data-mask><span class="mask__line">Smile, engineered.</span></span>
+   One .mask per line. Add data-stagger on the heading for line-by-line rise.
+   ============================================================================ */
+.mask { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.mask__line { display: block; }
+html[data-motion="on"] [data-mask] .mask__line {
+  transform: translate3d(0, 115%, 0);
+  transition: transform var(--dur-mask) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger-step) + var(--delay, 0ms));
+  will-change: transform;
+}
+html[data-motion="on"] [data-mask].is-in .mask__line { transform: translate3d(0, 0, 0); }
+[data-mask].is-settled .mask__line { will-change: auto; }
+
+/* Hero intro: same machinery, fired on load instead of scroll.
+   Mark hero lines [data-intro] (instead of data-reveal/data-mask) — JS adds
+   .is-in on the first frames so above-the-fold choreography never waits
+   for IntersectionObserver. Works on [data-reveal] and [data-mask] too. */
+
+/* ============================================================================
+   4 · IMAGE REVEAL + PARALLAX MEDIA
+     <figure class="media" data-reveal="img">
+       <img data-parallax="0.10" src="…" alt="…">
+     </figure>
+   Wrapper clips; image settles from scale(1.22) and drifts via --py.
+   Parallax ALWAYS goes on the inner element, reveal on the wrapper —
+   they must never fight over the same transform.
+   ============================================================================ */
+.media { overflow: hidden; position: relative; }
+.media > img, .media > video, .media > picture > img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+}
+html[data-motion="on"] [data-reveal="img"] { opacity: 1; transform: none; }
+html[data-motion="on"] [data-reveal="img"] > img,
+html[data-motion="on"] [data-reveal="img"] > video,
+html[data-motion="on"] [data-reveal="img"] > picture > img {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.22);
+  transition: transform var(--dur-img) var(--ease-expo);
+  transition-delay: var(--delay, 0ms);
+  will-change: transform;
+}
+html[data-motion="on"] [data-reveal="img"].is-in > img,
+html[data-motion="on"] [data-reveal="img"].is-in > video,
+html[data-motion="on"] [data-reveal="img"].is-in > picture > img {
+  /* keep the parallax offset, settle the scale; JS then owns --py per-frame
+     and the transition is removed by .is-settled so drift stays 1:1. */
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.12);
+}
+html[data-motion="on"] [data-reveal="img"].is-settled > img,
+html[data-motion="on"] [data-reveal="img"].is-settled > video,
+html[data-motion="on"] [data-reveal="img"].is-settled > picture > img {
+  transition: none; will-change: auto;
+}
+
+/* Generic parallax (non-media): JS writes --py; element keeps its own layout.
+   Give media parents headroom (scale 1.12 above) so drift never shows edges. */
+html[data-motion="on"] [data-parallax]:not(img):not(video) {
+  transform: translate3d(0, var(--py, 0px), 0);
+}
+html[data-motion="on"] .is-parallaxing { will-change: transform; }
+
+/* ============================================================================
+   5 · COUNTERS  —  <span data-count="1164" data-count-format="comma">1,164</span>
+   Markup text = FINAL value (correct with no JS / reduced-motion / SEO).
+   JS animates 0 -> value with expo.out, then restores the exact final text.
+   Tabular numerals stop digit-width jitter while counting.
+   ============================================================================ */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* ============================================================================
+   6 · RATING RING
+     <div class="ring" data-ring="4.9" data-ring-max="5">
+       <svg viewBox="0 0 120 120" aria-hidden="true">
+         <circle class="ring__track" cx="60" cy="60" r="54" pathLength="100"/>
+         <circle class="ring__value" cx="60" cy="60" r="54" pathLength="100"/>
+       </svg>
+       <span class="ring__label" data-count="4.9" data-count-decimals="1">4.9</span>
+     </div>
+   No-JS final state comes from inline style="--ring-p:.98" on .ring.
+   JS animates --ring-p 0 -> value/max in sync with the centre counter.
+   (stroke-dashoffset is the ONE non-transform/opacity animation in this
+   system — a single small SVG stroke; everything else is compositor-only.)
+   ============================================================================ */
+.ring { position: relative; display: inline-grid; place-items: center; }
+.ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring__track, .ring__value {
+  fill: none; stroke-width: 7; stroke-linecap: round;
+}
+.ring__track { stroke: color-mix(in srgb, var(--motion-ink) 14%, transparent); }
+.ring__value {
+  stroke: var(--motion-accent);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--ring-p, 0) * 100);
+}
+.ring__label { position: absolute; font-variant-numeric: tabular-nums; }
+/* Before JS sweeps it, hold the ring empty (inline --ring-p stays the
+   no-JS final state; this rule only exists once JS has set data-motion). */
+html[data-motion="on"] [data-ring]:not(.is-in) .ring__value { stroke-dashoffset: 100; }
+[data-section]:focus { outline: none; } /* anchor-focus target, not a control */
+
+/* ============================================================================
+   7 · REVIEW BARS
+     <div class="bar" data-bar style="--bar:.92"><span class="bar__fill"></span></div>
+   scaleX only (never width). --bar inline = correct final state with no JS;
+   JS rewinds to 0 off-screen, then .is-in sweeps to var(--bar).
+   ============================================================================ */
+.bar {
+  height: 6px; border-radius: 999px; overflow: hidden;
+  background: color-mix(in srgb, var(--motion-ink) 12%, transparent);
+}
+.bar__fill {
+  display: block; height: 100%; border-radius: inherit;
+  background: var(--motion-accent);
+  transform: scaleX(var(--bar, 1));
+  transform-origin: 0 50%;
+}
+html[data-motion="on"] [data-bar] .bar__fill {
+  transform: scaleX(0);
+  transition: transform var(--dur-bar) var(--ease-expo);
+  transition-delay: calc(var(--i, 0) * var(--stagger-step) + var(--delay, 0ms));
+  will-change: transform;
+}
+html[data-motion="on"] [data-bar].is-in .bar__fill { transform: scaleX(var(--bar, 1)); }
+[data-bar].is-settled .bar__fill { will-change: auto; }
+
+/* ============================================================================
+   8 · HORIZONTAL TREATMENTS RAIL
+   Default (touch / lite / small screens / no-JS): native overflow-x with
+   scroll-snap — the platform's own momentum, fully accessible.
+   Opt-in cinematic mode: [data-rail-pin] on the section + desktop + fine
+   pointer => JS pins a sticky viewport and vertical scroll drives the
+   track's translateX (transform only). JS adds .is-pinned when active.
+     <section data-rail-pin>
+       <div class="rail-pin__sticky">
+         <div class="rail" data-rail tabindex="0" aria-label="Treatments">
+           <div class="rail__track"> …cards… </div>
+         </div>
+         <div class="rail-progress"><span data-rail-progress></span></div>
+       </div>
+     </section>
+     buttons: [data-rail-prev] [data-rail-next]
+   ============================================================================ */
+.rail {
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  /* static edge fade — mask is painted once, never animated */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.rail__track {
+  display: flex; gap: clamp(16px, 2.5vw, 32px);
+  width: max-content; padding-inline: clamp(20px, 6vw, 96px);
+}
+.rail__track > * { scroll-snap-align: start; flex: 0 0 auto; }
+.rail:focus-visible { outline: 2px solid var(--motion-accent); outline-offset: 4px; }
+
+/* Pinned mode (JS-gated): native scroll off, track transform driven by rAF. */
+[data-rail-pin].is-pinned .rail { overflow: hidden; scroll-snap-type: none; cursor: default; }
+[data-rail-pin].is-pinned .rail__track { will-change: transform; }
+.rail-pin__sticky { position: sticky; top: 0; }
+[data-rail-pin].is-pinned .rail-pin__sticky {
+  height: 100svh; display: flex; flex-direction: column; justify-content: center;
+  overflow: hidden;
+}
+
+.rail-progress {
+  height: 2px; margin: 28px clamp(20px, 6vw, 96px) 0;
+  background: color-mix(in srgb, var(--motion-ink) 14%, transparent);
+  border-radius: 999px; overflow: hidden;
+}
+.rail-progress > [data-rail-progress] {
+  display: block; height: 100%; background: var(--motion-accent);
+  transform: scaleX(var(--rail-p, 0)); transform-origin: 0 50%;
+}
+
+/* ============================================================================
+   9 · HUD SECTION RAIL  —  <nav class="hud" data-hud aria-label="Sections"></nav>
+   JS builds one dot+label per [data-section][data-section-label] on the page
+   (or adopts coordinator-written <a class="hud__link" href="#id"> children).
+   Fixed right edge, desktop only; active state = scale + opacity only.
+   ============================================================================ */
+.hud {
+  position: fixed; right: clamp(14px, 2vw, 30px); top: 50%;
+  transform: translate3d(0, -50%, 0);
+  z-index: 1100; display: none; flex-direction: column; gap: 18px;
+  opacity: 0; transition: opacity .6s var(--ease-expo);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  html[data-motion="on"] .hud.is-ready { display: flex; opacity: 1; pointer-events: auto; }
+}
+.hud__link {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+  text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent;
+}
+.hud__label {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0; transform: translate3d(8px, 0, 0);
+  transition: opacity .45s var(--ease-expo), transform .45s var(--ease-expo);
+  white-space: nowrap; pointer-events: none;
+}
+.hud__dot {
+  width: var(--hud-size); height: var(--hud-size); border-radius: 50%;
+  background: var(--motion-ink); opacity: .28;
+  transform: scale(1);
+  transition: opacity .45s var(--ease-expo), transform .45s var(--ease-expo);
+  flex: 0 0 auto;
+}
+.hud__link:hover .hud__label,
+.hud__link:focus-visible .hud__label,
+.hud__link.is-active .hud__label { opacity: .85; transform: translate3d(0, 0, 0); }
+.hud__link:hover .hud__dot { opacity: .7; }
+.hud__link.is-active .hud__dot {
+  opacity: 1; transform: scale(1.65); background: var(--motion-accent);
+}
+.hud__link:focus-visible { outline: 2px solid var(--motion-accent); outline-offset: 4px; }
+
+/* ============================================================================
+   10 · LITE MODE — mid-tier Android / save-data / weak GPU / FPS watchdog.
+   JS adds html.is-lite (data-motion stays "on"). Rules: opacity-only short
+   reveals, no parallax, no pin, no will-change layers, no backdrop blur
+   on coordinator glass surfaces that opt in via .glass.
+   ============================================================================ */
+html.is-lite {
+  --dur-reveal: 550ms; --dur-mask: 650ms; --dur-img: 700ms;
+  --dur-bar: 800ms; --dur-ring: 900ms;
+  --reveal-y: 14px; --reveal-x: 14px; --stagger-step: 45ms;
+}
+html.is-lite [data-reveal],
+html.is-lite [data-mask] .mask__line,
+html.is-lite [data-bar] .bar__fill,
+html.is-lite [data-reveal="img"] > img,
+html.is-lite [data-reveal="img"] > video,
+html.is-lite [data-reveal="img"] > picture > img { will-change: auto; }
+html.is-lite [data-parallax] { --py: 0px !important; }
+html.is-lite .glass {
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html.is-lite .hud { display: none !important; }
+
+/* ============================================================================
+   11 · REDUCED MOTION — final state, instantly, everywhere.
+   Also the safety net if JS set data-motion="on" before the OS setting
+   flipped: CSS alone restores full visibility.
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  [data-reveal], [data-mask] .mask__line, [data-bar] .bar__fill,
+  [data-reveal="img"] > img, [data-reveal="img"] > video,
+  [data-reveal="img"] > picture > img,
+  .hud, .hud__label, .hud__dot, .scroll-progress {
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+  html[data-motion="on"] [data-reveal] { opacity: 1 !important; transform: none !important; }
+  html[data-motion="on"] [data-mask] .mask__line { transform: none !important; }
+  html[data-motion="on"] [data-bar] .bar__fill { transform: scaleX(var(--bar, 1)) !important; }
+  html[data-motion="on"] [data-reveal="img"] > img,
+  html[data-motion="on"] [data-reveal="img"] > video,
+  html[data-motion="on"] [data-reveal="img"] > picture > img {
+    transform: scale(1.001) !important;
+  }
+  [data-parallax] { --py: 0px !important; }
+  .rail { scroll-snap-type: x proximity; }
+}

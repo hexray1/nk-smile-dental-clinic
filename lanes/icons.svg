@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NK SMILE — Lane 05 Icon System (55 symbols)
+  Usage (external sprite):
+    <svg class="nk-icon" aria-hidden="true"><use href="lanes/icons.svg#implant"/></svg>
+  Usage (animated draw-on, inline the sprite once after <body>):
+    <svg class="nk-icon nk-icon-draw" aria-hidden="true"><use href="#implant"/></svg>
+  All icons: 24x24 grid, stroke=currentColor, fill=none, round caps/joins.
+  Colour/size are controlled entirely from CSS (.nk-icon in lane05-micro.css).
+  Logo mark carries its own gradient; favicon lives in favicon.svg.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <linearGradient id="nk-logo-grad" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2FA8A6"/>
+      <stop offset=".55" stop-color="#0E8C8F"/>
+      <stop offset="1" stop-color="#075E63"/>
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    /* Draw-on animation — active when sprite is inlined into the page.
+       External <use> still gets transform/hover animation from lane05-micro.css. */
+    .nk-draw path,.nk-draw circle,.nk-draw rect,.nk-draw line,.nk-draw polyline{
+      stroke-dasharray:60;stroke-dashoffset:60;
+    }
+    .is-in .nk-draw path,.is-in .nk-draw circle,.is-in .nk-draw rect,
+    .is-in .nk-draw line,.is-in .nk-draw polyline,
+    .nk-icon--draw.is-in path,.nk-icon--draw.is-in circle{
+      animation:nk-icon-draw 1.1s cubic-bezier(.65,0,.25,1) forwards;
+    }
+    @keyframes nk-icon-draw{to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){
+      .nk-draw path,.nk-draw circle,.nk-draw rect,.nk-draw line,.nk-draw polyline{
+        stroke-dasharray:none;stroke-dashoffset:0;animation:none;
+      }
+    }
+  ]]></style>
+
+  <!-- ============ LOGO + CORE ============ -->
+  <symbol id="logo-mark" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="21.5" fill="none" stroke="url(#nk-logo-grad)" stroke-width="2.4" stroke-dasharray="104 31" stroke-linecap="round" transform="rotate(-38 24 24)"/>
+    <circle cx="42.5" cy="13.5" r="2.6" fill="#2FA8A6"/>
+    <path d="M24 13.2c-1.9-1.5-3.9-2.3-6-1.9-3.4.7-5.4 3.4-4.9 7 .4 2.5 1.5 4 2.1 6.2.5 2 .9 5.6 1.3 8.2.2 1.7 2.5 2 3.2.4.6-1.5 1-4.2 4.3-4.2s3.7 2.7 4.3 4.2c.7 1.6 3 1.3 3.2-.4.4-2.6.8-6.2 1.3-8.2.6-2.2 1.7-3.7 2.1-6.2.5-3.6-1.5-6.3-4.9-7-2.1-.4-4.1.4-6 1.9Z" fill="url(#nk-logo-grad)"/>
+    <path d="M18.6 27.4c1.6 1.7 3.4 2.5 5.4 2.5s3.8-.8 5.4-2.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.1c-1.4-1.1-2.9-1.7-4.5-1.4C4.9 3.2 3.4 5.3 3.8 8c.3 1.9 1.1 3 1.6 4.7.4 1.5.7 4.2 1 6.2.2 1.3 1.9 1.5 2.4.3.5-1.1.8-3.2 3.2-3.2s2.7 2.1 3.2 3.2c.5 1.2 2.2 1 2.4-.3.3-2 .6-4.7 1-6.2.5-1.7 1.3-2.8 1.6-4.7.4-2.7-1.1-4.8-3.7-5.3-1.6-.3-3.1.3-4.5 1.4Z"/>
+  </symbol>
+
+  <!-- ============ TREATMENTS (17) ============ -->
+  <symbol id="implant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 3.5h10l-1.2 4H8.2L7 3.5Z"/><path d="M9 7.5h6l-.7 3.5H9.7L9 7.5Z"/>
+    <path d="M10 11h4l-1.1 4.2M10.4 15.2 12 21l1.6-5.8"/><path d="M9.9 13.4h4.2"/>
+  </symbol>
+  <symbol id="crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 17.5 3 7l5.2 3.6L12 5l3.8 5.6L21 7l-1 10.5H4Z"/><path d="M4.5 20.5h15"/>
+    <circle cx="12" cy="13.5" r="1.1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="braces" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.5 12h19"/><rect x="4" y="9.5" width="4" height="5" rx="1"/><rect x="10" y="9.5" width="4" height="5" rx="1"/><rect x="16" y="9.5" width="4" height="5" rx="1"/>
+    <path d="M6 5.5v2M12 5.5v2M18 5.5v2M6 16.5v2M12 16.5v2M18 16.5v2"/>
+  </symbol>
+  <symbol id="aligner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 8.5c2.8-2.4 5.6-3.5 8.5-3.5s5.7 1.1 8.5 3.5c-.6 5.5-3.4 9.5-8.5 9.5S4.1 14 3.5 8.5Z"/>
+    <path d="M7 8.2v4.3M12 7.6v5.4M17 8.2v4.3"/>
+  </symbol>
+  <symbol id="whitening" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.5 6.2c-1.2-1-2.5-1.5-3.9-1.2-2.2.4-3.5 2.2-3.2 4.6.3 1.6 1 2.6 1.4 4 .3 1.3.6 3.6.8 5.3.2 1.1 1.7 1.3 2.1.3.4-1 .7-2.8 2.8-2.8s2.4 1.8 2.8 2.8c.4 1 1.9.8 2.1-.3.2-1.7.5-4 .8-5.3.2-.7.5-1.3.8-2"/>
+    <path d="M18.5 3v4M16.5 5h4M20.8 8.2l.01.01M15.8 10.5l.01.01"/>
+  </symbol>
+  <symbol id="root-canal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.6c-1.3-1-2.7-1.6-4.2-1.3-2.4.5-3.8 2.4-3.4 4.9.3 1.7 1 2.8 1.5 4.3.3 1.4.6 3.9.9 5.7.2 1.2 1.8 1.4 2.2.3.5-1 .7-2.9 3-2.9s2.5 1.9 3 2.9c.4 1.1 2 .9 2.2-.3.3-1.8.6-4.3.9-5.7.5-1.5 1.2-2.6 1.5-4.3.4-2.5-1-4.4-3.4-4.9-1.5-.3-2.9.3-4.2 1.3Z"/>
+    <path d="M12 6.5v5M12 11.5 9.8 17M12 11.5l2.2 5.5"/>
+  </symbol>
+  <symbol id="veneer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 4.5h7.5c2 0 3.5 1.6 3.5 3.6v4.4c0 3.4-1.6 6-3.2 8-1 1.2-2.8 1.1-3.6-.2-.8-1.4-1.1-3.2-3-3.2H7V4.5Z"/>
+    <path d="M7 4.5C5 4.5 3.8 6 4 8.2c.2 1.8 1 2.8 1.4 4.4.3 1.4.6 4 .9 5.9.2 1.2 1.8 1.4 2.2.3.4-1 .7-2.7 2.7-2.7"/>
+  </symbol>
+  <symbol id="denture" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 9.5c3-2.6 6-3.8 9-3.8s6 1.2 9 3.8c-.8 1.8-2 2.8-3.6 3.2-.9.2-1.8-.3-2.7-.3H9.3c-.9 0-1.8.5-2.7.3C5 12.3 3.8 11.3 3 9.5Z"/>
+    <path d="M6.5 12.4v3.1M10 12.4v3.6M14 12.4v3.6M17.5 12.4v3.1"/>
+  </symbol>
+  <symbol id="bridge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 6.5h17"/><path d="M5 6.5v5M5 11.5c0 2 1 3 2 3s2-1 2-3v-5"/>
+    <path d="M15 6.5v5M15 11.5c0 2 1 3 2 3s2-1 2-3v-5"/><path d="M10.2 6.5c.4 1.8.9 2.7 1.8 2.7s1.4-.9 1.8-2.7"/>
+    <path d="M4 19.5c2.7-1.6 5.3-2.4 8-2.4s5.3.8 8 2.4"/>
+  </symbol>
+  <symbol id="filling" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5c-1.3-1-2.7-1.5-4.1-1.2-2.4.4-3.7 2.3-3.3 4.7.3 1.7 1 2.7 1.4 4.2.4 1.3.6 3.7.9 5.5.2 1.2 1.7 1.3 2.1.3.5-1 .7-2.8 3-2.8s2.5 1.8 3 2.8c.4 1 1.9.9 2.1-.3.3-1.8.5-4.2.9-5.5.4-1.5 1.1-2.5 1.4-4.2.4-2.4-.9-4.3-3.3-4.7C14.7 3.5 13.3 4 12 5Z"/>
+    <path d="M8.8 7.6c1-.7 2.1-1 3.2-1s2.2.3 3.2 1c-.4 1.5-1.5 2.4-3.2 2.4s-2.8-.9-3.2-2.4Z"/>
+  </symbol>
+  <symbol id="extraction" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 12.5c-1.2-.9-2.4-1.3-3.7-1-2.1.4-3.3 2-3 4.2.2 1.5.9 2.4 1.3 3.7.3 1.2.5 3.3.8 4.9.1 1 1.5 1.1 1.9.2.4-.9.6-2.5 2.7-2.5s2.3 1.6 2.7 2.5c.4.9 1.8.8 1.9-.2.3-1.6.5-3.7.8-4.9.4-1.3 1.1-2.2 1.3-3.7.3-2.2-.9-3.8-3-4.2-1.3-.3-2.5.1-3.7 1Z" transform="translate(0 -3.5)"/>
+    <path d="M12 8.5V3M8.8 5.8 12 2.6l3.2 3.2"/>
+  </symbol>
+  <symbol id="cleaning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 7.5c-1.1-.9-2.3-1.3-3.5-1-2 .4-3.2 2-2.9 4.1.2 1.4.9 2.3 1.2 3.6.3 1.2.6 3.4.8 5 .2 1 1.6 1.2 2 .2.4-.9.6-2.5 2.4-2.5s2 1.6 2.4 2.5c.4 1 1.8.8 2-.2.2-1.6.5-3.8.8-5 .2-.6.4-1.1.7-1.7"/>
+    <path d="M17.5 3.5v5M15 6h5M20.5 10.5l.01.01M14.5 11l.01.01"/>
+    <path d="M4 20.5c2.5 1 5 1.5 7.5 1.5"/>
+  </symbol>
+  <symbol id="laser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.5 3.5 20.5 9.5l-3.2 3.2-6-6 3.2-3.2Z"/><path d="M11.3 6.7 5 13"/>
+    <path d="M5 13l-1.8 6.2L9.4 17.4"/><path d="M13 16.5l.01.01M16.5 13l.01.01M18.5 18.5l.01.01M11 20.5l.01.01"/>
+    <path d="M15.5 17.5 18 20M18.5 15.5 21 18"/>
+  </symbol>
+  <symbol id="pediatric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5.4c-1.2-1-2.5-1.4-3.8-1.1-2.2.4-3.4 2.1-3.1 4.3.3 1.6.9 2.5 1.3 3.9.3 1.2.6 3.4.8 5.1.2 1.1 1.6 1.2 2 .2.4-.9.7-2.6 2.8-2.6s2.4 1.7 2.8 2.6c.4 1 1.8.9 2-.2.2-1.7.5-3.9.8-5.1.4-1.4 1-2.3 1.3-3.9.3-2.2-.9-3.9-3.1-4.3-1.3-.3-2.6.1-3.8 1.1Z"/>
+    <circle cx="9.6" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="14.4" cy="10" r=".9" fill="currentColor" stroke="none"/>
+    <path d="M9.8 13c.7.8 1.4 1.2 2.2 1.2s1.5-.4 2.2-1.2"/>
+  </symbol>
+  <symbol id="gum-care" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.5 8c2.8-1.7 5.6-2.5 8.5-2.5S17.7 6.3 20.5 8c-.5 1.6-1.6 2.6-3.2 3-1 .3-2-.2-3-.2H9.7c-1 0-2 .5-3 .2-1.6-.4-2.7-1.4-3.2-3Z"/>
+    <path d="M7 11v4.5c0 1.4 1 2.5 2.4 2.5 1.1 0 2-.7 2.6-1.7.6 1 1.5 1.7 2.6 1.7 1.4 0 2.4-1.1 2.4-2.5V11"/>
+    <path d="M12 3v1.5"/>
+  </symbol>
+  <symbol id="wisdom-surgery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 6c-1-.8-2.1-1.2-3.3-.9C3.9 5.5 2.8 7 3.1 9c.2 1.4.8 2.3 1.2 3.5.3 1.1.5 3.1.7 4.6.2 1 1.5 1.1 1.8.2.4-.8.6-2.3 2.2-2.3s1.8 1.5 2.2 2.3c.3.9 1.6.8 1.8-.2.2-1.5.4-3.5.7-4.6.2-.6.5-1.1.7-1.7"/>
+    <path d="M16.5 3.5v6M13.5 6.5h6"/><circle cx="17.5" cy="17.5" r="3.5"/><path d="M17.5 15.8v3.4M15.8 17.5h3.4"/>
+  </symbol>
+  <symbol id="smile-design" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8.5c2.6 4.8 5.3 7 8 7s5.4-2.2 8-7c-2.6-1-5.3-1.5-8-1.5S6.6 7.5 4 8.5Z"/>
+    <path d="M7.5 9.8v2.7M12 10.3v3.4M16.5 9.8v2.7"/><path d="M18.8 3.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z"/>
+  </symbol>
+
+  <!-- ============ UI (16) ============ -->
+  <symbol id="arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13.5 5.5 20 12l-6.5 6.5"/></symbol>
+  <symbol id="arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8.5 6H18v9.5"/></symbol>
+  <symbol id="arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5.5 13.5 12 20l6.5-6.5"/></symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M5.5 10.5 12 4l6.5 6.5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/></symbol>
+  <symbol id="sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 4l1.4 4.1L16.5 9.5l-4.1 1.4L11 15l-1.4-4.1L5.5 9.5l4.1-1.4L11 4Z"/>
+    <path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2ZM6 16l.6 1.6L8.2 18.2l-1.6.6L6 20.4l-.6-1.6L3.8 18.2l1.6-.6L6 16Z"/>
+  </symbol>
+  <symbol id="shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3 5 5.5v5.7c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.5L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>
+  </symbol>
+  <symbol id="calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
+    <circle cx="8.2" cy="14.2" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="14.2" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="14.2" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/>
+  </symbol>
+
+  <!-- ============ CONTACT (8) ============ -->
+  <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.5 4h3.6l1.5 4.4-2.2 1.8a12.6 12.6 0 0 0 5.4 5.4l1.8-2.2L20 15v3.5a2 2 0 0 1-2.2 2A16.8 16.8 0 0 1 3.5 6.2 2 2 0 0 1 5.5 4Z"/>
+  </symbol>
+  <symbol id="message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.8a8.2 8.2 0 0 0-7 12.6L3.8 20.5l4.2-1.1A8.2 8.2 0 1 0 12 3.8Z"/>
+    <path d="M9 9.6c.3 2.4 3 5.1 5.4 5.4l1.3-1.6 2.3 1.1c-.2 1.4-1.2 2.2-2.6 2.1C11 16.3 7.7 13 7.4 8.9 7.3 7.5 8.1 6.5 9.5 6.3l1.1 2.3L9 9.6Z" transform="scale(.92) translate(1 1)"/>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>
+  </symbol>
+  <symbol id="map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21s-6.8-5.6-6.8-11A6.8 6.8 0 0 1 12 3.2 6.8 6.8 0 0 1 18.8 10c0 5.4-6.8 11-6.8 11Z"/>
+    <circle cx="12" cy="10" r="2.6"/>
+  </symbol>
+  <symbol id="instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/>
+    <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15.5 4H13a4 4 0 0 0-4 4v2.5H6.5V14H9v6.5h3.5V14h2.6l.5-3.5h-3.1V8.2c0-.7.5-1.2 1.2-1.2h1.8V4Z"/>
+  </symbol>
+  <symbol id="youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.8" y="6" width="18.4" height="12.5" rx="3.5"/><path d="m10.3 9.6 4.8 2.65-4.8 2.65V9.6Z"/>
+  </symbol>
+  <symbol id="navigation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 3.5 11 20.5l-2.3-6.7L2 11.5 20.5 3.5Z"/><path d="M8.7 13.8 20.5 3.5"/>
+  </symbol>
+
+  <!-- ============ TOOLS / TRUST (12) ============ -->
+  <symbol id="calculator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7"/>
+    <path d="M8.5 11.5l.01.01M12 11.5l.01.01M15.5 11.5l.01.01M8.5 15l.01.01M12 15l.01.01M15.5 15l.01.01M8.5 18l.01.01M12 18l.01.01M15.5 18l.01.01"/>
+  </symbol>
+  <symbol id="smile-meter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 15.5a8.5 8.5 0 1 1 16 0"/><path d="M12 15.5 15.8 9.8"/><circle cx="12" cy="15.5" r="1.4"/>
+    <path d="M5.8 11.5l.01.01M12 7.8l.01.01M18.2 11.5l.01.01"/><path d="M3.5 19.5h17"/>
+  </symbol>
+  <symbol id="scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/>
+    <path d="M4 12h16"/><circle cx="12" cy="12" r="3.2"/>
+  </symbol>
+  <symbol id="camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 8.5h2.6l1.8-2.8h7.2l1.8 2.8H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/>
+    <circle cx="12" cy="13.5" r="3.6"/>
+  </symbol>
+  <symbol id="heart-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 20.3S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.4-8 10.4Z"/>
+    <path d="M6.5 12h3l1.3-2.6 2 4.4 1.2-1.8h3.5"/>
+  </symbol>
+  <symbol id="award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="9" r="5.5"/><path d="m12 6.4 1 2 2.2.3-1.6 1.6.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.6 2.2-.3 1-2Z"/>
+    <path d="m8.8 13.8-2 6.7 5.2-2.7 5.2 2.7-2-6.7"/>
+  </symbol>
+  <symbol id="users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="8.5" r="3.5"/><path d="M3.5 20c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5"/>
+    <path d="M15.5 5.4a3.5 3.5 0 0 1 0 6.2M17.8 15.3c1.5.8 2.4 2.4 2.7 4.7"/>
+  </symbol>
+  <symbol id="wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11V3.8"/><rect x="3" y="7" width="18" height="12" rx="2.5"/>
+    <path d="M16.5 13h.01"/><path d="M3 10.5h18" opacity=".45"/>
+  </symbol>
+  <symbol id="file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 3.5h6.5L18 8v12a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7 3.5Z"/>
+    <path d="M13.5 3.5V8H18M9.5 12.5h5M9.5 16h5"/>
+  </symbol>
+  <symbol id="activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12h4l2.2-6 4 12 2.3-6H21"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+    <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+  </symbol>
+  <symbol id="sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/>
+    <circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/>
+  </symbol>
+</svg>

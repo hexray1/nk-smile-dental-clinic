@@ -1,0 +1,194 @@
+/* ============================================================
+   NK SMILE AND PROFILE DENTAL CLINIC & ORTHODONTIC CENTER
+   LANE 04/50 — BRAND + GRADIENT COLOUR SYSTEM v2.0 (2030)
+   Sir's order: premium COLOUR GRADIENT, $100M sexy, glass+glow
+   — disciplined, readable, licence-grade, mobile-first.
+
+   IDENTITY: "Aurora Pearl" — deep-ink night sky over Marina,
+   aurora ribbon = teal → cyan → violet → magenta, amber = dawn
+   spark (stars / 5.0 / since-2005 ONLY). Pearl light sections
+   keep clinical trust; gradient lives in dark bands, type,
+   buttons, borders, glows — NEVER under body copy.
+   DROP-IN: paste AFTER existing :root in assets/site.css.
+   Legacy var names (--ink-*, --pearl-*, --teal-*, --brass-*,
+   --bg, --text, --accent…) are remapped, so old components
+   upgrade automatically. New API is --nk-* / .grad-* / .aurora-*
+   ============================================================ */
+
+:root{
+  /* ---------- 1. CORE PALETTE (raw) ---------- */
+  /* Deep ink — blue-violet night, richer than old sea-black */
+  --ink-1000:#030612; --ink-950:#050A18; --ink-900:#0B1226;
+  --ink-850:#101A38;  --ink-800:#16224A; --ink-700:#24356B;
+  --ink-500:#475569;  --ink-400:#64748B; --ink-300:#94A3B8;
+
+  /* Pearl — light clinical surfaces (kept, slightly cooler) */
+  --pearl-50:#FCFBF7; --pearl-100:#F6F4EE; --pearl-200:#EDE9DF;
+  --pearl-300:#E0D9C8; --pearl-line:#DDD6C4;
+
+  /* Aurora spectrum — bright stops are for DARK bg / large type /
+     decoration; -deep stops are the AA-safe text/button versions */
+  --teal-bright:#2DD4BF;  --teal-500:#0E8C8F; --teal-600:#0A7478; --teal-700:#075E63;
+  --cyan-bright:#22D3EE;  --cyan-600:#0E7490; --cyan-700:#155E75;
+  --violet-bright:#A78BFA;--violet-500:#7C3AED;--violet-600:#6D28D9;--violet-700:#5B21B6;
+  --magenta-bright:#F472B6;--magenta-600:#BE185D;--magenta-700:#9D174D;
+  --amber-bright:#FBBF24; --amber-600:#B45309; --brass-500:#B8933F; --brass-600:#9A7B2D;
+  --teal-100:#D9EFEC; --teal-50:#EDF6F4; --brass-100:#F3EAD2;
+
+  /* ---------- 2. SEMANTIC (legacy names remapped) ---------- */
+  --bg:var(--pearl-50); --bg-raised:#FFFFFF;
+  --bg-dark:var(--ink-950); --bg-dark-raised:var(--ink-900);
+  --text:var(--ink-950); --text-muted:#3D4A63;         /* 8.9:1 on pearl */
+  --text-on-dark:#F4F6FF; --text-on-dark-muted:#C9D4F2;/* 13.3:1 on ink-950 */
+  --accent:var(--teal-600); --accent-hover:var(--teal-700); --on-accent:#FFFFFF;
+  --line:var(--pearl-line); --line-dark:rgba(201,212,242,.16);
+  --success:#177245; --danger:#B3261E;
+  --focus-ring:0 0 0 3px rgba(34,211,238,.55),0 0 0 5px rgba(124,58,237,.35);
+
+  /* ---------- 3. GRADIENT RECIPES ---------- */
+  /* Signature aurora — hero type, logo mark, progress, dividers */
+  --grad-aurora:linear-gradient(92deg,#2DD4BF 0%,#22D3EE 28%,#818CF8 55%,#A78BFA 75%,#F472B6 100%);
+  /* AA-safe aurora for TEXT on pearl (every stop ≥4.85:1) */
+  --grad-aurora-deep:linear-gradient(92deg,#075E63 0%,#155E75 30%,#5B21B6 68%,#9D174D 100%);
+  /* Primary button — white text ≥5.36:1 at every stop */
+  --grad-btn:linear-gradient(100deg,#075E63 0%,#0E7490 38%,#6D28D9 100%);
+  --grad-btn-hover:linear-gradient(100deg,#0A7478 0%,#0E7490 35%,#7C3AED 78%,#BE185D 100%);
+  /* Amber dawn — stars, 5.0 badge, since-2005. Ink text on it. */
+  --grad-amber:linear-gradient(100deg,#F59E0B,#FBBF24 55%,#FDE68A);
+  /* Dark mesh — hero / reviews / footer / CTA bands.
+     Layered radial glows over ink; text zone (centre-left)
+     stays near-solid ink so copy contrast never drops. */
+  --grad-mesh-dark:
+    radial-gradient(58rem 34rem at 88% -10%,rgba(124,58,237,.38),transparent 62%),
+    radial-gradient(46rem 30rem at -12% 8%,rgba(13,148,136,.34),transparent 60%),
+    radial-gradient(38rem 26rem at 72% 108%,rgba(190,24,93,.26),transparent 62%),
+    radial-gradient(30rem 20rem at 30% 118%,rgba(34,211,238,.18),transparent 60%),
+    linear-gradient(160deg,#0B1226 0%,#050A18 55%,#030612 100%);
+  /* Light mesh — pearl sections get a whisper, not a flood (≤10%) */
+  --grad-mesh-light:
+    radial-gradient(44rem 26rem at 100% 0%,rgba(45,212,191,.14),transparent 60%),
+    radial-gradient(40rem 24rem at 0% 100%,rgba(167,139,250,.13),transparent 60%),
+    radial-gradient(28rem 18rem at 85% 105%,rgba(244,114,182,.08),transparent 60%),
+    linear-gradient(180deg,#FCFBF7,#F6F4EE);
+  /* Card wash (treatment cards, light) + dark card */
+  --grad-card:linear-gradient(155deg,#FFFFFF 0%,#F6F4EE 70%,#EDF6F4 100%);
+  --grad-card-dark:linear-gradient(155deg,rgba(36,53,107,.55),rgba(11,18,38,.72));
+  /* Hairline / border gradient (use with .grad-border) */
+  --grad-line:linear-gradient(90deg,transparent,rgba(45,212,191,.7),rgba(167,139,250,.7),rgba(244,114,182,.55),transparent);
+  /* Image grade overlay — photography into brand */
+  --grad-photo:linear-gradient(180deg,rgba(5,10,24,0) 40%,rgba(5,10,24,.78) 100%),
+               linear-gradient(120deg,rgba(13,148,136,.22),rgba(124,58,237,.20));
+
+  /* ---------- 4. GLASS + GLOW ---------- */
+  --glass-bg:rgba(16,26,56,.46);                 /* on dark/mesh */
+  --glass-bg-light:rgba(252,251,247,.74);        /* header, call bar */
+  --glass-border:rgba(201,212,242,.24);
+  --glass-border-light:rgba(11,18,38,.10);
+  --glass-blur:blur(18px) saturate(1.4);
+  --glass-shadow:0 24px 60px rgba(3,6,18,.45),inset 0 1px 0 rgba(255,255,255,.22);
+  --glow-teal:0 10px 36px rgba(20,184,166,.38);
+  --glow-violet:0 10px 36px rgba(124,58,237,.42);
+  --glow-btn:0 12px 34px rgba(14,116,144,.35),0 4px 14px rgba(109,40,217,.30);
+  --glow-btn-hover:0 16px 44px rgba(14,116,144,.45),0 6px 20px rgba(190,24,93,.32);
+  --card-shadow:0 1px 2px rgba(5,10,24,.05),0 14px 36px rgba(5,10,24,.08);
+  --card-shadow-hover:0 2px 4px rgba(5,10,24,.06),0 26px 54px rgba(36,53,107,.16);
+  --hairline:1px solid var(--line); --hairline-dark:1px solid var(--line-dark);
+}
+
+/* ============================================================
+   5. SECTION RHYTHM — dark/light alternation (page recipe)
+   Hero DARK mesh → trust strip LIGHT → treatments LIGHT-mesh →
+   doctors DARK → reviews DARK mesh → tools LIGHT → FAQ LIGHT →
+   CTA DARK mesh → footer INK-1000. Never 3 dark in a row;
+   body-copy-heavy sections (FAQ/guides/privacy) always LIGHT.
+   ============================================================ */
+.section-dark{--bg:var(--bg-dark);--text:var(--text-on-dark);
+  --text-muted:var(--text-on-dark-muted);--line:var(--line-dark);
+  background:var(--grad-mesh-dark);color:var(--text-on-dark)}
+.section-light{background:var(--grad-mesh-light);color:var(--text)}
+.section-pearl{background:var(--pearl-50);color:var(--text)}
+.section-ink{background:var(--ink-1000);color:var(--text-on-dark)} /* footer */
+
+/* ============================================================
+   6. UTILITY CLASSES (opt-in, no markup breakage)
+   ============================================================ */
+/* Gradient display type — dark sections / hero (large text only) */
+.grad-text{background:var(--grad-aurora);-webkit-background-clip:text;
+  background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Gradient type on pearl — deep AA-safe version, headings only */
+.grad-text-deep{background:var(--grad-aurora-deep);-webkit-background-clip:text;
+  background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* Amber numeral (5.0, since 2005) — dark bg only */
+.grad-text-amber{background:var(--grad-amber);-webkit-background-clip:text;
+  background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+@supports not (background-clip:text){.grad-text,.grad-text-deep,.grad-text-amber{color:inherit;-webkit-text-fill-color:currentColor}}
+@media (forced-colors:active){.grad-text,.grad-text-deep,.grad-text-amber{color:CanvasText;-webkit-text-fill-color:CanvasText;background:none}}
+
+/* Primary CTA — call-first button. Min 52px tap target. */
+.btn-grad{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:52px;padding:.85rem 1.9rem;border:0;border-radius:999px;
+  background:var(--grad-btn);background-size:160% 100%;background-position:0% 50%;
+  color:#FFF;font-weight:700;letter-spacing:.01em;box-shadow:var(--glow-btn);
+  transition:background-position .6s cubic-bezier(.16,1,.3,1),box-shadow .35s,transform .35s cubic-bezier(.16,1,.3,1)}
+.btn-grad:hover{background-image:var(--grad-btn-hover);background-position:90% 50%;
+  box-shadow:var(--glow-btn-hover);transform:translateY(-2px)}
+.btn-grad:active{transform:translateY(0) scale(.985)}
+.btn-grad:focus-visible{outline:none;box-shadow:var(--focus-ring),var(--glow-btn)}
+/* Ghost CTA on dark — glass + aurora border */
+.btn-ghost-grad{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+  min-height:52px;padding:.85rem 1.9rem;border-radius:999px;color:var(--text-on-dark);
+  background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);transition:border-color .3s,transform .35s cubic-bezier(.16,1,.3,1)}
+.btn-ghost-grad:hover{border-color:rgba(45,212,191,.65);transform:translateY(-2px)}
+
+/* Aurora border card/chip (gradient ring, solid inside) */
+.grad-border{position:relative;border:1px solid transparent;border-radius:24px;
+  background:linear-gradient(var(--bg-raised),var(--bg-raised)) padding-box,
+             var(--grad-aurora) border-box}
+.grad-border-dark{position:relative;border:1px solid transparent;border-radius:24px;
+  background:var(--grad-card-dark) padding-box,var(--grad-aurora) border-box;
+  color:var(--text-on-dark)}
+/* Gradient hairline divider */
+.grad-rule{height:1px;border:0;background:var(--grad-line)}
+/* Eyebrow chip — glass pill, mono label */
+.chip-glass{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;
+  border-radius:999px;background:var(--glass-bg);color:var(--text-on-dark);
+  border:1px solid var(--glass-border);backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);font-size:.72rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase}
+.chip-glass .dot{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);
+  box-shadow:0 0 10px var(--teal-bright)}
+/* Glass panel on mesh/photo */
+.panel-glass{background:var(--glass-bg);border:1px solid var(--glass-border);
+  border-radius:24px;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-shadow);color:var(--text-on-dark)}
+
+/* ============================================================
+   7. AURORA BLOBS — ambient animated glow (hero/dark only)
+   Usage: <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+   Parent needs position:relative;overflow:hidden;isolation:isolate.
+   Transform/opacity only, GPU-cheap, mobile blur reduced.
+   ============================================================ */
+.aurora{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;filter:blur(56px);opacity:.55;
+  will-change:transform;animation:aurora-drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:56vmin;height:56vmin;right:-14vmin;top:-18vmin;
+  background:radial-gradient(circle,rgba(124,58,237,.75),transparent 65%)}
+.aurora i:nth-child(2){width:48vmin;height:48vmin;left:-16vmin;top:22%;
+  background:radial-gradient(circle,rgba(13,148,136,.70),transparent 65%);animation-delay:-6s}
+.aurora i:nth-child(3){width:40vmin;height:40vmin;right:12%;bottom:-20vmin;
+  background:radial-gradient(circle,rgba(190,24,93,.55),transparent 65%);animation-delay:-12s}
+@keyframes aurora-drift{from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-4vmin,5vmin,0) scale(1.14)}}
+@media (max-width:767px){.aurora i{filter:blur(38px);opacity:.45}} /* perf + readability */
+@media (prefers-reduced-motion:reduce){.aurora i{animation:none}
+  .btn-grad,.btn-ghost-grad{transition:none}}
+
+/* Scroll progress / active nav underline / selection */
+.grad-progress{background:var(--grad-aurora)}
+::selection{background:rgba(124,58,237,.85);color:#FFF}
+.section-dark ::selection{background:rgba(45,212,191,.85);color:var(--ink-950)}
+
+/* Star rating — amber, never aurora */
+.stars{color:var(--amber-bright);letter-spacing:.12em}
+.section-light .stars,.section-pearl .stars{color:var(--amber-600)}

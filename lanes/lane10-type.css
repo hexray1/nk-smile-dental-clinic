@@ -1,0 +1,258 @@
+/* ============================================================
+   NK SMILE — LANE 05/50 · TYPOGRAPHY SYSTEM 2030
+   Cinematic editorial type: huge expanded grotesque + Fraunces
+   italic counterpoint + mono HUD + full Tamil support.
+   Drop-in AFTER lanes/tokens.css (remaps --fs-* / --font-*).
+   No shared files edited. All motion transform/opacity only.
+   ============================================================ */
+
+/* ---------- 1. FONT STACK (Google Fonts, variable, OFL) ----------
+   Archivo        wdth 62–125 · wght 100–900  → mega/display grotesque
+   Fraunces       opsz 9–144 · wght 100–900 · SOFT/WONK → serif italic accent
+   Inter Tight    wght 100–900               → body / UI (kept)
+   IBM Plex Mono  400/500                    → HUD labels, numerals (kept)
+   Noto Sans Tamil  wdth 62.5–100 · wght 100–900 → Tamil UI/body (kept)
+   Noto Serif Tamil wdth 62.5–100 · wght 100–900 → Tamil display (new)
+   Manrope DROPPED — duplicate grotesque vs Inter Tight, saves a family.
+   Load (one request, font-display:swap via &display=swap) — see .md §2.
+   ---------------------------------------------------------------- */
+
+:root{
+  --font-mega:"Archivo","Inter Tight","Noto Sans Tamil",system-ui,sans-serif;
+  --font-display:"Fraunces","Noto Serif Tamil",Georgia,serif;
+  --font-sans:"Inter Tight","Inter","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-tamil:"Noto Sans Tamil","Inter Tight",system-ui,sans-serif;
+  --font-tamil-display:"Noto Serif Tamil","Noto Sans Tamil",Georgia,serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+
+  /* ---- 2. FLUID SCALE — clamp(min, intercept + slope·vw, max)
+         Tuned 360px → 1920px. Mega is viewport-dominant on purpose. */
+  --fs-mega:    clamp(3.25rem, 0.75rem + 11.5vw, 11.5rem); /* 52 → 184 */
+  --fs-hero:    clamp(3rem,    1.1rem + 8.4vw,  8.75rem);  /* 48 → 140 */
+  --fs-display: clamp(2.5rem,  1.4rem + 5vw,    6rem);     /* 40 → 96  */
+  --fs-h1:      clamp(2.25rem, 1.5rem + 3.4vw,  4.5rem);   /* 36 → 72  */
+  --fs-h2:      clamp(1.75rem, 1.3rem + 2.1vw,  3.25rem);  /* 28 → 52  */
+  --fs-h3:      clamp(1.3125rem,1.12rem + .9vw, 1.75rem);  /* 21 → 28  */
+  --fs-h4:      clamp(1.125rem,1.05rem + .4vw, 1.375rem);  /* 18 → 22  */
+  --fs-lede:    clamp(1.1875rem,1.05rem + .65vw,1.5rem);   /* 19 → 24  */
+  --fs-body:    clamp(1rem,    .97rem + .18vw,  1.125rem); /* 16 → 18  */
+  --fs-small:   .9375rem;   /* 15 */
+  --fs-caption: .8125rem;   /* 13 */
+  --fs-hud:     .6875rem;   /* 11 mono HUD */
+  --fs-marquee: clamp(2.75rem, 1rem + 7vw, 7.5rem);        /* 44 → 120 */
+  --fs-stat:    clamp(3rem, 1.5rem + 6vw, 7rem);           /* 48 → 112 numerals */
+
+  /* ---- 3. LEADING / TRACKING / WIDTH ---- */
+  --lh-mega:.88;  --lh-hero:.92;  --lh-display:.98;
+  --lh-heading:1.08; --lh-lede:1.5; --lh-body:1.68; --lh-tamil:1.9;
+  --ls-mega:-.035em; --ls-display:-.025em; --ls-heading:-.018em;
+  --ls-body:-.005em; --ls-eyebrow:.24em; --ls-hud:.18em; --ls-caps:.06em;
+  --wdth-mega:118%;   /* Archivo expanded — the 2030 signature */
+  --wdth-display:110%;
+  --wdth-condensed:78%; /* long words / stat numerals fit without shrinking */
+
+  /* Gradient accent — Marina Teal → mint → brass, ONE word only */
+  --type-gradient:linear-gradient(100deg,#0a7478 0%,#2fa8a6 38%,#2ee6c8 68%,#b8933f 115%);
+  --type-gradient-dark:linear-gradient(100deg,#2ee6c8 0%,#7ff0da 45%,#e9c46a 110%);
+  --type-outline:rgba(252,251,247,.55);        /* on dark */
+  --type-outline-light:rgba(7,20,24,.38);      /* on pearl */
+
+  --ease-type:cubic-bezier(.16,1,.3,1);
+  --dur-word:950ms; --stagger-word:65ms;
+}
+
+/* ---------- 4. BASE / RENDERING ---------- */
+body{font-family:var(--font-sans);font-size:var(--fs-body);
+  line-height:var(--lh-body);letter-spacing:var(--ls-body);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-kerning:normal;font-optical-sizing:auto}
+::selection{background:#0a7478;color:#fcfbf7}
+.t-num,.t-stat{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- 5. DISPLAY ROLES ---------- */
+.t-mega,.t-hero,.t-display,.t-h1,.t-h2{
+  font-family:var(--font-mega);text-wrap:balance;overflow-wrap:break-word}
+.t-mega{font-size:var(--fs-mega);font-weight:820;line-height:var(--lh-mega);
+  letter-spacing:var(--ls-mega);font-stretch:var(--wdth-mega);
+  text-transform:uppercase}
+.t-hero{font-size:var(--fs-hero);font-weight:800;line-height:var(--lh-hero);
+  letter-spacing:var(--ls-mega);font-stretch:var(--wdth-display);
+  text-transform:uppercase}
+.t-display{font-size:var(--fs-display);font-weight:760;
+  line-height:var(--lh-display);letter-spacing:var(--ls-display);
+  font-stretch:var(--wdth-display)}
+.t-h1{font-size:var(--fs-h1);font-weight:740;line-height:1.02;
+  letter-spacing:var(--ls-display);font-stretch:104%}
+.t-h2{font-size:var(--fs-h2);font-weight:700;line-height:var(--lh-heading);
+  letter-spacing:var(--ls-heading)}
+.t-h3{font-family:var(--font-sans);font-size:var(--fs-h3);font-weight:680;
+  line-height:1.22;letter-spacing:-.012em;text-wrap:balance}
+.t-h4{font-family:var(--font-sans);font-size:var(--fs-h4);font-weight:650;
+  line-height:1.3;letter-spacing:-.01em}
+.t-lede{font-size:var(--fs-lede);font-weight:480;line-height:var(--lh-lede);
+  letter-spacing:-.01em;text-wrap:pretty;max-width:56ch}
+.t-body{font-size:var(--fs-body);line-height:var(--lh-body);max-width:68ch;
+  text-wrap:pretty}
+.t-small{font-size:var(--fs-small);line-height:1.6}
+.t-caption{font-size:var(--fs-caption);line-height:1.55;letter-spacing:.01em}
+.t-stat{font-family:var(--font-mega);font-size:var(--fs-stat);font-weight:800;
+  line-height:.95;letter-spacing:-.03em;font-stretch:var(--wdth-condensed)}
+
+/* Fraunces italic counterpoint — the luxury signal inside grotesque caps.
+   Usage: <span class="t-serif-accent">smile</span> inside .t-mega/.t-hero */
+.t-serif-accent{font-family:var(--font-display);font-style:italic;
+  font-weight:340;text-transform:none;letter-spacing:-.015em;
+  font-size:1.04em;line-height:.9;
+  font-variation-settings:"opsz" 144,"SOFT" 40,"WONK" 1}
+.t-serif{font-family:var(--font-display);font-weight:480;
+  font-variation-settings:"opsz" 72,"SOFT" 25,"WONK" 0}
+.t-quote{font-family:var(--font-display);font-style:italic;font-weight:400;
+  font-size:clamp(1.5rem,1.15rem + 1.6vw,2.5rem);line-height:1.28;
+  letter-spacing:-.01em;text-wrap:balance;
+  font-variation-settings:"opsz" 100,"SOFT" 50,"WONK" 1}
+
+/* Eyebrow + HUD mono labels */
+.t-eyebrow{display:inline-flex;align-items:center;gap:.85rem;
+  font-family:var(--font-mono);font-size:var(--fs-hud);font-weight:500;
+  letter-spacing:var(--ls-eyebrow);text-transform:uppercase}
+.t-eyebrow::before{content:"";width:2.75rem;height:1px;background:currentColor;
+  opacity:.65;flex:none}
+.t-hud{font-family:var(--font-mono);font-size:var(--fs-hud);font-weight:500;
+  letter-spacing:var(--ls-hud);text-transform:uppercase;
+  font-variant-numeric:tabular-nums}
+
+/* ---------- 6. GRADIENT TEXT ACCENT (one word/phrase per view) ---------- */
+.t-gradient{color:#0a7478} /* solid fallback first — never invisible */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .t-gradient{background-image:var(--type-gradient);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent}
+  .section-dark .t-gradient,.t-gradient--dark{
+    background-image:var(--type-gradient-dark)}
+}
+/* Animated sheen variant — background-position only, GPU-cheap */
+.t-gradient--sheen{background-size:220% 100%;animation:t-sheen 7s ease-in-out infinite alternate}
+@keyframes t-sheen{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+/* ---------- 7. OUTLINE / GHOST TYPE ---------- */
+.t-outline{color:transparent;
+  -webkit-text-stroke:1.5px var(--type-outline)}
+.t-outline--light{-webkit-text-stroke-color:var(--type-outline-light)}
+.t-outline--thick{-webkit-text-stroke-width:2.5px}
+@supports not (-webkit-text-stroke:1px black){
+  .t-outline{color:inherit;opacity:.35} /* Firefox<49/old engines: stay readable */
+}
+/* Giant ghost word behind a section (decorative — aria-hidden="true") */
+.t-ghost{position:absolute;inset:auto 0 -0.12em 0;z-index:0;pointer-events:none;
+  font-family:var(--font-mega);font-weight:850;font-stretch:var(--wdth-mega);
+  font-size:clamp(6rem,22vw,22rem);line-height:.8;letter-spacing:-.02em;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;
+  color:transparent;-webkit-text-stroke:1px rgba(10,116,120,.16);
+  user-select:none}
+
+/* ---------- 8. KINETIC HEADLINE — word/line mask reveal ----------
+   Markup (JS or build.py splits words, sets --i per word):
+   <h1 class="t-hero kinetic"><span class="k-line"><span class="k-word"
+     style="--i:0"><span>Your</span></span> … </span></h1>
+   Simpler line version: .k-line > .k-line-inner with --i per line.
+   Trigger: add .is-in (existing hero/motion JS) or .in / [data-in].
+   No-JS safe: without .kinetic-js on <html>, text is fully visible. */
+.kinetic .k-line{display:block;overflow:hidden;
+  padding-bottom:.09em;margin-bottom:-.09em} /* descender/italic guard */
+.kinetic .k-word{display:inline-block;overflow:hidden;vertical-align:bottom;
+  padding-bottom:.1em;margin-bottom:-.1em}
+.kinetic .k-word>span,.kinetic .k-line-inner{display:inline-block;
+  will-change:transform}
+html.kinetic-js .kinetic:not(.is-in):not(.in) .k-word>span,
+html.kinetic-js .kinetic:not(.is-in):not(.in) .k-line-inner{
+  transform:translateY(118%) rotate(3.5deg)}
+.kinetic.is-in .k-word>span,.kinetic.in .k-word>span,
+.kinetic.is-in .k-line-inner,.kinetic.in .k-line-inner{
+  transform:translateY(0) rotate(0);
+  transition:transform var(--dur-word) var(--ease-type);
+  transition-delay:calc(var(--i,0)*var(--stagger-word) + 90ms)}
+/* Char variant (hero only, ≤24 chars — a11y: keep aria-label on parent,
+   aria-hidden on split chars) */
+.kinetic .k-char{display:inline-block;will-change:transform}
+html.kinetic-js .kinetic:not(.is-in) .k-char{
+  transform:translateY(115%) rotate(4deg)}
+.kinetic.is-in .k-char{transform:none;
+  transition:transform 1000ms var(--ease-type);
+  transition-delay:calc(var(--i,0)*36ms + 120ms)}
+/* Width-breathing hover on mega links (variable-font theatre, no reflow
+   of siblings when used on block display lines) */
+.t-breathe{transition:font-stretch .8s var(--ease-type),letter-spacing .8s var(--ease-type)}
+@media (hover:hover){.t-breathe:hover{font-stretch:125%;letter-spacing:-.01em}}
+
+/* ---------- 9. MARQUEE TYPE ---------- */
+.t-marquee{overflow:hidden;white-space:nowrap;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.t-marquee__track{display:inline-flex;align-items:baseline;gap:0;
+  will-change:transform;animation:t-marquee var(--marquee-dur,28s) linear infinite}
+.t-marquee__chunk{display:inline-flex;align-items:baseline;flex:none;
+  font-family:var(--font-mega);font-size:var(--fs-marquee);font-weight:800;
+  font-stretch:var(--wdth-display);line-height:1.05;letter-spacing:-.02em;
+  text-transform:uppercase;padding-right:.6em}
+.t-marquee__sep{font-family:var(--font-display);font-style:italic;
+  font-weight:340;text-transform:none;color:#0a7478;padding:0 .18em}
+.t-marquee:hover .t-marquee__track,
+.t-marquee:focus-within .t-marquee__track{animation-play-state:paused}
+.t-marquee--reverse .t-marquee__track{animation-direction:reverse}
+@keyframes t-marquee{to{transform:translateX(-50%)}}
+/* Track must contain exactly 2 identical chunks (2nd aria-hidden) for -50% loop */
+
+/* Vertical rail type (HUD edges) */
+.t-rail{writing-mode:vertical-rl;transform:rotate(180deg);
+  font-family:var(--font-mono);font-size:var(--fs-hud);font-weight:500;
+  letter-spacing:.34em;text-transform:uppercase}
+
+/* ---------- 10. TAMIL — first-class, not fallback ----------
+   Tamil has no case, needs taller leading, breaks under tight tracking
+   and thin outline strokes. Rules below are non-negotiable. */
+:lang(ta){font-family:var(--font-tamil);line-height:var(--lh-tamil);
+  letter-spacing:0;text-transform:none}
+.t-mega:lang(ta),.t-hero:lang(ta),.t-display:lang(ta),
+.t-h1:lang(ta),.t-h2:lang(ta),.t-marquee__chunk:lang(ta){
+  font-family:var(--font-tamil-display);font-weight:700;
+  font-stretch:100%;letter-spacing:0;text-transform:none;line-height:1.22}
+.t-serif-accent:lang(ta),.t-quote:lang(ta){font-family:var(--font-tamil-display);
+  font-style:normal;font-variation-settings:normal}
+.t-eyebrow:lang(ta),.t-hud:lang(ta){font-family:var(--font-tamil);
+  letter-spacing:.04em;text-transform:none;font-size:.8125rem}
+.t-outline:lang(ta){-webkit-text-stroke-width:1px} /* conjuncts clog when thick */
+.t-gradient:lang(ta){line-height:1.35} /* clip box must clear vowel signs */
+/* Mixed EN+TA line: keep Tamil glyphs on Noto even inside Archivo caps */
+.t-mega .ta,.t-hero .ta{font-family:var(--font-tamil-display);
+  text-transform:none;letter-spacing:0;font-stretch:100%}
+
+/* ---------- 11. LINKS / INLINE TYPE DETAILS ---------- */
+.t-link{background-image:linear-gradient(currentColor,currentColor);
+  background-size:0% 1.5px;background-repeat:no-repeat;
+  background-position:0 96%;transition:background-size .45s var(--ease-type);
+  text-decoration:none}
+@media (hover:hover){.t-link:hover{background-size:100% 1.5px}}
+.t-dropcap::first-letter{font-family:var(--font-display);font-weight:560;
+  font-size:3.4em;line-height:.82;float:left;padding:.06em .14em 0 0;
+  color:#0a7478;font-variation-settings:"opsz" 144,"SOFT" 30,"WONK" 1}
+
+/* ---------- 12. SAFETY: reduced motion / forced colors / print ---------- */
+@media (prefers-reduced-motion:reduce){
+  .kinetic .k-word>span,.kinetic .k-line-inner,.kinetic .k-char{
+    transform:none!important;transition:none!important}
+  .t-marquee__track{animation:none;flex-wrap:wrap;white-space:normal}
+  .t-marquee{white-space:normal;-webkit-mask-image:none;mask-image:none}
+  .t-gradient--sheen{animation:none}
+  .t-breathe{transition:none}
+}
+@media (forced-colors:active){
+  .t-gradient,.t-outline,.t-ghost{-webkit-text-fill-color:CanvasText;
+    color:CanvasText;-webkit-text-stroke:0;background-image:none}
+}
+@media print{
+  .t-gradient,.t-outline{color:#000;-webkit-text-fill-color:#000;
+    -webkit-text-stroke:0;background-image:none}
+  .t-marquee__track{animation:none}
+  .kinetic .k-word>span,.kinetic .k-line-inner,.kinetic .k-char{
+    transform:none!important}
+}

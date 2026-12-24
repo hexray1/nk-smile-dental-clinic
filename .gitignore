@@ -1,0 +1,4 @@
+lanes50/
+.vercel/
+.env*
+__pycache__/

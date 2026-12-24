@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  NK SMILE — Lane 42 Icon System (24 core icons + star-fill, each with a -grad twin)
+  ==================================================================================
+  Grid:        24 x 24 for every symbol, 2-unit safe area, optical centre 12/12.
+  Stroke:      1.8 uniform, round caps + round joins, fill none.
+  Colour:      stroke is INHERITED (never hard-coded on a path), so one geometry
+               serves both modes:
+                 currentColor mode  ->  CSS  .nk42 { stroke: currentColor }
+                 gradient mode      ->  use the "-grad" twin id, e.g. #tooth-grad
+               The -grad twins carry duplicated geometry with
+               stroke="url(#nk42-grad)" painted inside THIS file, so gradient
+               stroke works with an external sprite in every browser
+               (nested <use> across files and page-CSS url(#...) do not).
+  Accent dots: fill="currentColor" — in gradient mode they stay solid currentColor,
+               giving a deliberate two-tone (gradient line + solid accent dot).
+  Usage:       see lane42-icons.md.  Do not rename ids; treatment ids match the
+               /treatments/*.html page slugs 1:1.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <!-- Diagonal teal -> deep teal -> gold, locked to the 24-unit grid
+         (userSpaceOnUse) so every path in an icon shares one continuous ramp
+         instead of restarting the gradient per shape. -->
+    <linearGradient id="nk42-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2EE6C8"/>
+      <stop offset=".52" stop-color="#0A7478"/>
+      <stop offset="1" stop-color="#B8933F"/>
+    </linearGradient>
+    <!-- Vertical variant for tall marks (logo / hero tooth) if ever needed. -->
+    <linearGradient id="nk42-grad-v" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2EE6C8"/>
+      <stop offset=".55" stop-color="#0E8C8F"/>
+      <stop offset="1" stop-color="#075E63"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= CORE MARK ================= -->
+  <symbol id="tooth" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4.2c-1.4-1.1-2.9-1.7-4.5-1.4C4.9 3.3 3.4 5.4 3.8 8.1c.3 1.9 1.1 3 1.6 4.7.4 1.5.7 4.2 1 6.1.2 1.3 1.9 1.5 2.4.3.5-1.1.8-3.1 3.2-3.1s2.7 2 3.2 3.1c.5 1.2 2.2 1 2.4-.3.3-1.9.6-4.6 1-6.1.5-1.7 1.3-2.8 1.6-4.7.4-2.7-1.1-4.8-3.7-5.3-1.6-.3-3.1.3-4.5 1.4Z"/>
+  </symbol>
+
+  <!-- ================= TREATMENTS x14 (ids = page slugs) ================= -->
+
+  <!-- 01 Aligners: clear tray, U-arch with tooth divisions -->
+  <symbol id="aligners" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.8 8.2C6.4 6 9.1 4.9 12 4.9s5.6 1.1 8.2 3.3c-.6 5.8-3.5 10-8.2 10s-7.6-4.2-8.2-10Z"/>
+    <path d="M7.2 8v4.6M12 7.4v5.8M16.8 8v4.6"/>
+    <path d="M6.4 16.6c1.7 1 3.6 1.5 5.6 1.5s3.9-.5 5.6-1.5" opacity=".55"/>
+  </symbol>
+
+  <!-- 02 Cleaning & scaling: tooth + sparkle + polished base line -->
+  <symbol id="cleaning-and-scaling" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 7.4c-1.1-.9-2.4-1.4-3.7-1.1-2 .4-3.1 2.1-2.8 4.3.2 1.5.9 2.4 1.3 3.8.3 1.2.6 3.4.8 5 .2 1.1 1.6 1.2 2 .3.4-1 .7-2.6 2.4-2.6s2 1.6 2.4 2.6c.4.9 1.8.8 2-.3.2-1.6.5-3.8.8-5 .2-.6.4-1.2.7-1.8"/>
+    <path d="M17.9 3.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z"/>
+    <path d="M3.6 21.4c2.4.8 4.8 1.2 7.2 1.1" opacity=".55"/>
+  </symbol>
+
+  <!-- 03 Crowns & bridges: two abutments carrying one pontic under a bar -->
+  <symbol id="crowns-and-bridges" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.2 5.4h17.6"/>
+    <path d="M4.6 5.4v5.4c0 2.2 1 3.5 2.1 3.5s2.1-1.3 2.1-3.5V5.4"/>
+    <path d="M15.2 5.4v5.4c0 2.2 1 3.5 2.1 3.5s2.1-1.3 2.1-3.5V5.4"/>
+    <path d="M10 5.4c.2 2.6.9 4 2 4s1.8-1.4 2-4"/>
+    <path d="M4.2 19.6c2.6-1.6 5.2-2.4 7.8-2.4s5.2.8 7.8 2.4" opacity=".55"/>
+  </symbol>
+
+  <!-- 04 Crowns: royal crown cap over a gum line -->
+  <symbol id="crowns" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.2 17.2 3.4 7.4l5 3.4L12 5.2l3.6 5.6 5-3.4-.8 9.8H4.2Z"/>
+    <path d="M4.8 20.6h14.4"/>
+    <circle cx="12" cy="13.6" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <!-- 05 Dental checkup: tooth under a magnifier (NEW — absent from old sprite) -->
+  <symbol id="dental-checkup" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.6 4.8c-1.2-1-2.6-1.5-4-1.2C4.2 4.1 2.9 6 3.3 8.4c.2 1.6 1 2.6 1.4 4.1.3 1.3.6 3.6.9 5.3.2 1.1 1.7 1.3 2.1.3.4-1 .7-2.7 2.7-2.7.6 0 1 .2 1.4.5"/>
+    <path d="M14.8 5.6c.8.9 1.2 2.1 1 3.4"/>
+    <circle cx="15.8" cy="15.8" r="4.7"/>
+    <path d="m19.2 19.2 2.5 2.5"/>
+    <path d="m13.9 15.9 1.4 1.4 2.5-2.7"/>
+  </symbol>
+
+  <!-- 06 Dental implants: crown block on a threaded screw post -->
+  <symbol id="dental-implants" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7.2 3.4h9.6L15.6 7.6H8.4L7.2 3.4Z"/>
+    <path d="M9.4 7.6h5.2l-.5 2.8H9.9L9.4 7.6Z"/>
+    <path d="M10.2 10.4h3.6l-.9 5.2M10.6 15.6 12 20.8l1.4-5.2"/>
+    <path d="M9.8 12.6h4.4M10.1 15.3h3.8M10.5 18h3"/>
+  </symbol>
+
+  <!-- 07 Dentures: gum arch with four denture teeth -->
+  <symbol id="dentures" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.2 9.2c2.9-2.5 5.8-3.7 8.8-3.7s5.9 1.2 8.8 3.7c-.8 1.9-2.1 3-3.7 3.4-.9.2-1.9-.3-2.8-.3H9.7c-.9 0-1.9.5-2.8.3-1.6-.4-2.9-1.5-3.7-3.4Z"/>
+    <path d="M6.6 12.5v3.2M10.1 12.3v3.8M13.9 12.3v3.8M17.4 12.5v3.2"/>
+    <path d="M5.4 19.8c2.2.9 4.4 1.3 6.6 1.3s4.4-.4 6.6-1.3" opacity=".55"/>
+  </symbol>
+
+  <!-- 08 Fillings: tooth with a restored cap on the chewing surface -->
+  <symbol id="fillings" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5.2c-1.3-1-2.7-1.5-4.1-1.2-2.4.4-3.7 2.3-3.3 4.7.3 1.7 1 2.7 1.4 4.2.4 1.3.6 3.7.9 5.5.2 1.2 1.7 1.3 2.1.3.5-1 .7-2.8 3-2.8s2.5 1.8 3 2.8c.4 1 1.9.9 2.1-.3.3-1.8.5-4.2.9-5.5.4-1.5 1.1-2.5 1.4-4.2.4-2.4-.9-4.3-3.3-4.7C14.7 3.7 13.3 4.2 12 5.2Z"/>
+    <path d="M8.7 7.8c1-.7 2.1-1.1 3.3-1.1s2.3.4 3.3 1.1c-.4 1.6-1.6 2.5-3.3 2.5s-2.9-.9-3.3-2.5Z" fill="currentColor" fill-opacity=".18"/>
+  </symbol>
+
+  <!-- 09 Gum care: scalloped gum band over two roots -->
+  <symbol id="gum-care" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3.4 7.6c2.9-1.9 5.7-2.8 8.6-2.8s5.7.9 8.6 2.8c-.4 1.8-1.5 2.9-3.2 3.4-1 .3-2.1-.2-3.1-.2H9.7c-1 0-2.1.5-3.1.2-1.7-.5-2.8-1.6-3.2-3.4Z"/>
+    <path d="M6.4 11.4v3.4c0 2 1 3.4 2.2 3.4 1 0 1.8-.9 2.1-2.2.3 1.3 1.1 2.2 2.1 2.2s1.8-.9 2.1-2.2c.3 1.3 1.1 2.2 2.1 2.2 1.2 0 2.2-1.4 2.2-3.4v-3.4" opacity=".9"/>
+    <path d="M12 2.6v1.4" opacity=".55"/>
+  </symbol>
+
+  <!-- 10 Kids dentistry: smiling tooth -->
+  <symbol id="kids-dentistry" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5.4c-1.2-1-2.5-1.4-3.8-1.1-2.2.4-3.4 2.1-3.1 4.3.3 1.6.9 2.5 1.3 3.9.3 1.2.6 3.4.8 5.1.2 1.1 1.6 1.2 2 .2.4-.9.7-2.6 2.8-2.6s2.4 1.7 2.8 2.6c.4 1 1.8.9 2-.2.2-1.7.5-3.9.8-5.1.4-1.4 1-2.3 1.3-3.9.3-2.2-.9-3.9-3.1-4.3-1.3-.3-2.6.1-3.8 1.1Z"/>
+    <circle cx="9.6" cy="9.5" r=".95" fill="currentColor" stroke="none"/>
+    <circle cx="14.4" cy="9.5" r=".95" fill="currentColor" stroke="none"/>
+    <path d="M9.8 11.9Q12 13.8 14.2 11.9"/>
+  </symbol>
+
+  <!-- 11 Orthodontics: brackets on an arch wire -->
+  <symbol id="orthodontics" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2.4 12h19.2"/>
+    <rect x="3.6" y="8.9" width="4.8" height="6.2" rx="1.2"/>
+    <rect x="9.6" y="8.9" width="4.8" height="6.2" rx="1.2"/>
+    <rect x="15.6" y="8.9" width="4.8" height="6.2" rx="1.2"/>
+    <path d="M6 5.4v1.8M12 5.4v1.8M18 5.4v1.8M6 16.8v1.8M12 16.8v1.8M18 16.8v1.8" opacity=".55"/>
+  </symbol>
+
+  <!-- 12 Root canal: tooth with branching canals -->
+  <symbol id="root-canal" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3.8c-1.3-1-2.7-1.6-4.2-1.3-2.4.5-3.8 2.4-3.4 4.9.3 1.7 1 2.8 1.5 4.3.3 1.4.6 3.9.9 5.7.2 1.2 1.8 1.4 2.2.3.5-1 .7-2.9 3-2.9s2.5 1.9 3 2.9c.4 1.1 2 .9 2.2-.3.3-1.8.6-4.3.9-5.7.5-1.5 1.2-2.6 1.5-4.3.4-2.5-1-4.4-3.4-4.9-1.5-.3-2.9.3-4.2 1.3Z"/>
+    <path d="M12 6.4v4.9M12 11.3 9.9 16.8M12 11.3l2.1 5.5"/>
+  </symbol>
+
+  <!-- 13 Teeth whitening: tooth + bright sparkle + rays -->
+  <symbol id="teeth-whitening" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.4 6.4c-1.2-1-2.5-1.5-3.9-1.2-2.2.4-3.5 2.2-3.2 4.6.3 1.6 1 2.6 1.4 4 .3 1.3.6 3.6.8 5.3.2 1.1 1.7 1.3 2.1.3.4-1 .7-2.8 2.8-2.8s2.4 1.8 2.8 2.8c.4 1 1.9.8 2.1-.3.2-1.7.5-4 .8-5.3.2-.7.5-1.4.8-2"/>
+    <path d="M18.4 2.6l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1 1-2.7Z"/>
+    <circle cx="20.4" cy="12.2" r=".95" fill="currentColor" stroke="none"/>
+    <circle cx="15.2" cy="11.4" r=".95" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <!-- 14 Tooth extraction: tooth lifting out, up arrow -->
+  <symbol id="tooth-extraction" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 9.4c-1.2-.9-2.4-1.3-3.7-1-2.1.4-3.3 2-3 4.2.2 1.5.9 2.4 1.3 3.7.3 1.2.5 3.3.8 4.9.1 1 1.5 1.1 1.9.2.4-.9.6-2.5 2.7-2.5s2.3 1.6 2.7 2.5c.4.9 1.8.8 1.9-.2.3-1.6.5-3.7.8-4.9.4-1.3 1.1-2.2 1.3-3.7.3-2.2-.9-3.8-3-4.2-1.3-.3-2.5.1-3.7 1Z"/>
+    <path d="M12 6.4V2.8M8.9 5.4 12 2.4l3.1 3"/>
+  </symbol>
+
+  <!-- ================= UI / CONTACT x10 ================= -->
+
+  <symbol id="phone" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.6 3.8h3.5l1.5 4.5-2.2 1.8a12.8 12.8 0 0 0 5.4 5.4l1.8-2.2 4.5 1.5v3.5a2 2 0 0 1-2.2 2A17 17 0 0 1 3.6 6a2 2 0 0 1 2-2.2Z"/>
+  </symbol>
+
+  <symbol id="map-pin" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21.2S5.2 15.5 5.2 10a6.8 6.8 0 0 1 13.6 0c0 5.5-6.8 11.2-6.8 11.2Z"/>
+    <circle cx="12" cy="10" r="2.6"/>
+  </symbol>
+
+  <symbol id="clock" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="8.6"/>
+    <path d="M12 7.4V12l3.3 2.1"/>
+  </symbol>
+
+  <symbol id="star" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12 3.4 2.7 5.4 6 .9-4.3 4.2 1 5.9L12 17l-5.4 2.8 1-5.9L3.3 9.7l6-.9L12 3.4Z"/>
+  </symbol>
+
+  <!-- Filled twin for ratings (5.0 stars): fill follows currentColor. -->
+  <symbol id="star-fill" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="m12 3.4 2.7 5.4 6 .9-4.3 4.2 1 5.9L12 17l-5.4 2.8 1-5.9L3.3 9.7l6-.9L12 3.4Z"/>
+  </symbol>
+
+  <symbol id="shield" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2.9 5 5.4v5.8c0 4.7 3 7.9 7 9.5 4-1.6 7-4.8 7-9.5V5.4L12 2.9Z"/>
+    <path d="m8.8 12.1 2.2 2.2 4.2-4.5"/>
+  </symbol>
+
+  <symbol id="sparkle" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10.8 3.6l1.5 4.6 4.6 1.5-4.6 1.5-1.5 4.6-1.5-4.6L4.7 9.7l4.6-1.5 1.5-4.6Z"/>
+    <path d="M18.4 14.8l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3Z"/>
+    <circle cx="6.2" cy="17.8" r=".95" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12h15.2M13.4 5.4 20 12l-6.6 6.6"/>
+  </symbol>
+
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m4.4 12.6 5 5L19.6 6.4"/>
+  </symbol>
+
+  <symbol id="calendar" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/>
+    <path d="M3.4 10.2h17.2M8 2.9v4.2M16 2.9v4.2"/>
+    <circle cx="8.2" cy="14.4" r="1.05" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="14.4" r="1.05" fill="currentColor" stroke="none"/>
+    <circle cx="15.8" cy="14.4" r="1.05" fill="currentColor" stroke="none"/>
+  </symbol>
+
+  <!-- ================= GRADIENT TWINS =================
+       Same geometry duplicated (NOT nested <use> — that fails across
+       external files in some engines), stroke painted with #nk42-grad.
+       Use for hero / treatment-card / section-heading icons.
+       Keep currentColor twins for nav, buttons, inline text icons. -->
+  <symbol id="tooth-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 4.2c-1.4-1.1-2.9-1.7-4.5-1.4C4.9 3.3 3.4 5.4 3.8 8.1c.3 1.9 1.1 3 1.6 4.7.4 1.5.7 4.2 1 6.1.2 1.3 1.9 1.5 2.4.3.5-1.1.8-3.1 3.2-3.1s2.7 2 3.2 3.1c.5 1.2 2.2 1 2.4-.3.3-1.9.6-4.6 1-6.1.5-1.7 1.3-2.8 1.6-4.7.4-2.7-1.1-4.8-3.7-5.3-1.6-.3-3.1.3-4.5 1.4Z"/>
+  </symbol>
+  <symbol id="aligners-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M3.8 8.2C6.4 6 9.1 4.9 12 4.9s5.6 1.1 8.2 3.3c-.6 5.8-3.5 10-8.2 10s-7.6-4.2-8.2-10Z"/>
+    <path d="M7.2 8v4.6M12 7.4v5.8M16.8 8v4.6"/>
+    <path d="M6.4 16.6c1.7 1 3.6 1.5 5.6 1.5s3.9-.5 5.6-1.5" opacity=".55"/>
+  </symbol>
+  <symbol id="cleaning-and-scaling-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M10 7.4c-1.1-.9-2.4-1.4-3.7-1.1-2 .4-3.1 2.1-2.8 4.3.2 1.5.9 2.4 1.3 3.8.3 1.2.6 3.4.8 5 .2 1.1 1.6 1.2 2 .3.4-1 .7-2.6 2.4-2.6s2 1.6 2.4 2.6c.4.9 1.8.8 2-.3.2-1.6.5-3.8.8-5 .2-.6.4-1.2.7-1.8"/>
+    <path d="M17.9 3.2l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z"/>
+    <path d="M3.6 21.4c2.4.8 4.8 1.2 7.2 1.1" opacity=".55"/>
+  </symbol>
+  <symbol id="crowns-and-bridges-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M3.2 5.4h17.6"/>
+    <path d="M4.6 5.4v5.4c0 2.2 1 3.5 2.1 3.5s2.1-1.3 2.1-3.5V5.4"/>
+    <path d="M15.2 5.4v5.4c0 2.2 1 3.5 2.1 3.5s2.1-1.3 2.1-3.5V5.4"/>
+    <path d="M10 5.4c.2 2.6.9 4 2 4s1.8-1.4 2-4"/>
+    <path d="M4.2 19.6c2.6-1.6 5.2-2.4 7.8-2.4s5.2.8 7.8 2.4" opacity=".55"/>
+  </symbol>
+  <symbol id="crowns-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M4.2 17.2 3.4 7.4l5 3.4L12 5.2l3.6 5.6 5-3.4-.8 9.8H4.2Z"/>
+    <path d="M4.8 20.6h14.4"/>
+    <circle cx="12" cy="13.6" r="1.15" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="dental-checkup-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M10.6 4.8c-1.2-1-2.6-1.5-4-1.2C4.2 4.1 2.9 6 3.3 8.4c.2 1.6 1 2.6 1.4 4.1.3 1.3.6 3.6.9 5.3.2 1.1 1.7 1.3 2.1.3.4-1 .7-2.7 2.7-2.7.6 0 1 .2 1.4.5"/>
+    <path d="M14.8 5.6c.8.9 1.2 2.1 1 3.4"/>
+    <circle cx="15.8" cy="15.8" r="4.7"/>
+    <path d="m19.2 19.2 2.5 2.5"/>
+    <path d="m13.9 15.9 1.4 1.4 2.5-2.7"/>
+  </symbol>
+  <symbol id="dental-implants-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M7.2 3.4h9.6L15.6 7.6H8.4L7.2 3.4Z"/>
+    <path d="M9.4 7.6h5.2l-.5 2.8H9.9L9.4 7.6Z"/>
+    <path d="M10.2 10.4h3.6l-.9 5.2M10.6 15.6 12 20.8l1.4-5.2"/>
+    <path d="M9.8 12.6h4.4M10.1 15.3h3.8M10.5 18h3"/>
+  </symbol>
+  <symbol id="dentures-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M3.2 9.2c2.9-2.5 5.8-3.7 8.8-3.7s5.9 1.2 8.8 3.7c-.8 1.9-2.1 3-3.7 3.4-.9.2-1.9-.3-2.8-.3H9.7c-.9 0-1.9.5-2.8.3-1.6-.4-2.9-1.5-3.7-3.4Z"/>
+    <path d="M6.6 12.5v3.2M10.1 12.3v3.8M13.9 12.3v3.8M17.4 12.5v3.2"/>
+    <path d="M5.4 19.8c2.2.9 4.4 1.3 6.6 1.3s4.4-.4 6.6-1.3" opacity=".55"/>
+  </symbol>
+  <symbol id="fillings-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 5.2c-1.3-1-2.7-1.5-4.1-1.2-2.4.4-3.7 2.3-3.3 4.7.3 1.7 1 2.7 1.4 4.2.4 1.3.6 3.7.9 5.5.2 1.2 1.7 1.3 2.1.3.5-1 .7-2.8 3-2.8s2.5 1.8 3 2.8c.4 1 1.9.9 2.1-.3.3-1.8.5-4.2.9-5.5.4-1.5 1.1-2.5 1.4-4.2.4-2.4-.9-4.3-3.3-4.7C14.7 3.7 13.3 4.2 12 5.2Z"/>
+    <path d="M8.7 7.8c1-.7 2.1-1.1 3.3-1.1s2.3.4 3.3 1.1c-.4 1.6-1.6 2.5-3.3 2.5s-2.9-.9-3.3-2.5Z" fill="currentColor" fill-opacity=".18"/>
+  </symbol>
+  <symbol id="gum-care-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M3.4 7.6c2.9-1.9 5.7-2.8 8.6-2.8s5.7.9 8.6 2.8c-.4 1.8-1.5 2.9-3.2 3.4-1 .3-2.1-.2-3.1-.2H9.7c-1 0-2.1.5-3.1.2-1.7-.5-2.8-1.6-3.2-3.4Z"/>
+    <path d="M6.4 11.4v3.4c0 2 1 3.4 2.2 3.4 1 0 1.8-.9 2.1-2.2.3 1.3 1.1 2.2 2.1 2.2s1.8-.9 2.1-2.2c.3 1.3 1.1 2.2 2.1 2.2 1.2 0 2.2-1.4 2.2-3.4v-3.4" opacity=".9"/>
+    <path d="M12 2.6v1.4" opacity=".55"/>
+  </symbol>
+  <symbol id="kids-dentistry-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 5.4c-1.2-1-2.5-1.4-3.8-1.1-2.2.4-3.4 2.1-3.1 4.3.3 1.6.9 2.5 1.3 3.9.3 1.2.6 3.4.8 5.1.2 1.1 1.6 1.2 2 .2.4-.9.7-2.6 2.8-2.6s2.4 1.7 2.8 2.6c.4 1 1.8.9 2-.2.2-1.7.5-3.9.8-5.1.4-1.4 1-2.3 1.3-3.9.3-2.2-.9-3.9-3.1-4.3-1.3-.3-2.6.1-3.8 1.1Z"/>
+    <circle cx="9.6" cy="9.5" r=".95" fill="currentColor" stroke="none"/>
+    <circle cx="14.4" cy="9.5" r=".95" fill="currentColor" stroke="none"/>
+    <path d="M9.8 11.9Q12 13.8 14.2 11.9"/>
+  </symbol>
+  <symbol id="orthodontics-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M2.4 12h19.2"/>
+    <rect x="3.6" y="8.9" width="4.8" height="6.2" rx="1.2"/>
+    <rect x="9.6" y="8.9" width="4.8" height="6.2" rx="1.2"/>
+    <rect x="15.6" y="8.9" width="4.8" height="6.2" rx="1.2"/>
+    <path d="M6 5.4v1.8M12 5.4v1.8M18 5.4v1.8M6 16.8v1.8M12 16.8v1.8M18 16.8v1.8" opacity=".55"/>
+  </symbol>
+  <symbol id="root-canal-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 3.8c-1.3-1-2.7-1.6-4.2-1.3-2.4.5-3.8 2.4-3.4 4.9.3 1.7 1 2.8 1.5 4.3.3 1.4.6 3.9.9 5.7.2 1.2 1.8 1.4 2.2.3.5-1 .7-2.9 3-2.9s2.5 1.9 3 2.9c.4 1.1 2 .9 2.2-.3.3-1.8.6-4.3.9-5.7.5-1.5 1.2-2.6 1.5-4.3.4-2.5-1-4.4-3.4-4.9-1.5-.3-2.9.3-4.2 1.3Z"/>
+    <path d="M12 6.4v4.9M12 11.3 9.9 16.8M12 11.3l2.1 5.5"/>
+  </symbol>
+  <symbol id="teeth-whitening-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M10.4 6.4c-1.2-1-2.5-1.5-3.9-1.2-2.2.4-3.5 2.2-3.2 4.6.3 1.6 1 2.6 1.4 4 .3 1.3.6 3.6.8 5.3.2 1.1 1.7 1.3 2.1.3.4-1 .7-2.8 2.8-2.8s2.4 1.8 2.8 2.8c.4 1 1.9.8 2.1-.3.2-1.7.5-4 .8-5.3.2-.7.5-1.4.8-2"/>
+    <path d="M18.4 2.6l1 2.7 2.7 1-2.7 1-1 2.7-1-2.7-2.7-1 2.7-1 1-2.7Z"/>
+    <circle cx="20.4" cy="12.2" r=".95" fill="currentColor" stroke="none"/>
+    <circle cx="15.2" cy="11.4" r=".95" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="tooth-extraction-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 9.4c-1.2-.9-2.4-1.3-3.7-1-2.1.4-3.3 2-3 4.2.2 1.5.9 2.4 1.3 3.7.3 1.2.5 3.3.8 4.9.1 1 1.5 1.1 1.9.2.4-.9.6-2.5 2.7-2.5s2.3 1.6 2.7 2.5c.4.9 1.8.8 1.9-.2.3-1.6.5-3.7.8-4.9.4-1.3 1.1-2.2 1.3-3.7.3-2.2-.9-3.8-3-4.2-1.3-.3-2.5.1-3.7 1Z"/>
+    <path d="M12 6.4V2.8M8.9 5.4 12 2.4l3.1 3"/>
+  </symbol>
+  <symbol id="phone-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M5.6 3.8h3.5l1.5 4.5-2.2 1.8a12.8 12.8 0 0 0 5.4 5.4l1.8-2.2 4.5 1.5v3.5a2 2 0 0 1-2.2 2A17 17 0 0 1 3.6 6a2 2 0 0 1 2-2.2Z"/>
+  </symbol>
+  <symbol id="map-pin-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 21.2S5.2 15.5 5.2 10a6.8 6.8 0 0 1 13.6 0c0 5.5-6.8 11.2-6.8 11.2Z"/>
+    <circle cx="12" cy="10" r="2.6"/>
+  </symbol>
+  <symbol id="clock-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <circle cx="12" cy="12" r="8.6"/>
+    <path d="M12 7.4V12l3.3 2.1"/>
+  </symbol>
+  <symbol id="star-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="m12 3.4 2.7 5.4 6 .9-4.3 4.2 1 5.9L12 17l-5.4 2.8 1-5.9L3.3 9.7l6-.9L12 3.4Z"/>
+  </symbol>
+  <symbol id="shield-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M12 2.9 5 5.4v5.8c0 4.7 3 7.9 7 9.5 4-1.6 7-4.8 7-9.5V5.4L12 2.9Z"/>
+    <path d="m8.8 12.1 2.2 2.2 4.2-4.5"/>
+  </symbol>
+  <symbol id="sparkle-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M10.8 3.6l1.5 4.6 4.6 1.5-4.6 1.5-1.5 4.6-1.5-4.6L4.7 9.7l4.6-1.5 1.5-4.6Z"/>
+    <path d="M18.4 14.8l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8.8-2.3Z"/>
+    <circle cx="6.2" cy="17.8" r=".95" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="arrow-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="M4 12h15.2M13.4 5.4 20 12l-6.6 6.6"/>
+  </symbol>
+  <symbol id="check-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <path d="m4.4 12.6 5 5L19.6 6.4"/>
+  </symbol>
+  <symbol id="calendar-grad" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="url(#nk42-grad)">
+    <rect x="3.4" y="5" width="17.2" height="15.6" rx="2.6"/>
+    <path d="M3.4 10.2h17.2M8 2.9v4.2M16 2.9v4.2"/>
+    <circle cx="8.2" cy="14.4" r="1.05" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="14.4" r="1.05" fill="currentColor" stroke="none"/>
+    <circle cx="15.8" cy="14.4" r="1.05" fill="currentColor" stroke="none"/>
+  </symbol>
+</svg>

@@ -1,0 +1,197 @@
+/* LANE 02/12 — HERO · NK Smile · scoped under .nk-hero, transform/opacity only (60fps) */
+.nk-hero{
+  --ink:#061014; --ink-2:#0a1a20; --porcelain:#f4f1ea; --muted:rgba(244,241,234,.66);
+  --accent:#2ee6c8; --accent-deep:#0e7c6b; --gold:#e9c46a;
+  --line:rgba(244,241,234,.14); --glass:rgba(244,241,234,.07);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  position:relative; isolation:isolate; overflow:hidden;
+  min-height:100svh; display:flex; flex-direction:column;
+  background:var(--ink); color:var(--porcelain); font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+}
+.nk-hero *,.nk-hero *::before,.nk-hero *::after{box-sizing:border-box;margin:0;padding:0}
+.nk-hero a{color:inherit;text-decoration:none}
+.nk-hero a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:999px}
+
+/* ---------- background layers ---------- */
+.nk-hero__bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.nk-hero__grid{position:absolute;inset:0;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px; opacity:.32;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 42%,#000 30%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 80% at 50% 42%,#000 30%,transparent 78%);}
+.nk-hero__glow{position:absolute;width:min(72vw,760px);aspect-ratio:1;right:-12%;top:6%;
+  background:radial-gradient(circle,rgba(46,230,200,.17) 0%,rgba(46,230,200,.05) 42%,transparent 68%);
+  border-radius:50%;}
+.nk-hero__grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+.nk-hero__vignette{position:absolute;inset:0;
+  background:radial-gradient(ellipse 120% 105% at 50% 40%,transparent 55%,rgba(0,0,0,.55) 100%);}
+
+/* ---------- HUD frame ---------- */
+.nk-hud{position:absolute;inset:14px;z-index:3;pointer-events:none;
+  font-size:10px;font-weight:700;letter-spacing:.22em;color:rgba(244,241,234,.52);text-transform:uppercase}
+.nk-hud__corner{position:absolute;width:22px;height:22px;border:0 solid rgba(46,230,200,.65)}
+.nk-hud__corner--tl{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+.nk-hud__corner--tr{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+.nk-hud__corner--bl{bottom:44px;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+.nk-hud__corner--br{bottom:44px;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+.nk-hud__tag{position:absolute;white-space:nowrap}
+.nk-hud__tag--tl{top:2px;left:32px}
+.nk-hud__tag--tr{top:2px;right:32px}
+.nk-hud__tag--bl{bottom:46px;left:32px}
+.nk-hud__tag--br{bottom:46px;right:32px}
+.nk-hud__rail{position:absolute;left:-4px;top:50%;transform:rotate(180deg) translateY(50%);
+  writing-mode:vertical-rl;letter-spacing:.34em;opacity:.75}
+
+/* ---------- layout ---------- */
+.nk-hero__inner{position:relative;z-index:2;flex:1;width:100%;max-width:1440px;margin:0 auto;
+  display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(16px,4vw,64px);
+  padding:clamp(76px,11vh,120px) clamp(22px,5vw,72px) clamp(28px,5vh,56px)}
+.nk-hero__copy{max-width:680px}
+
+/* ---------- eyebrow / headline ---------- */
+.nk-eyebrow{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:800;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.nk-eyebrow__line{width:44px;height:1.5px;background:var(--accent);flex:none}
+.nk-headline{margin-top:clamp(18px,3vh,30px);font-weight:800;line-height:.94;
+  font-size:clamp(52px,9.2vw,124px);letter-spacing:-.015em;text-transform:uppercase}
+.nk-headline__line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.nk-headline__text{display:inline-block;will-change:transform}
+.nk-headline__text--serif{font-family:var(--serif);font-weight:300;font-style:italic;
+  text-transform:none;letter-spacing:-.01em;color:var(--accent);
+  font-size:1.06em;line-height:.9}
+.nk-headline__dot{font-style:normal;color:var(--accent)}
+.nk-headline .nk-char{display:inline-block;transform:translateY(115%) rotate(4deg);
+  transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*38ms + 120ms)}
+.nk-hero.is-in .nk-headline .nk-char{transform:translateY(0) rotate(0)}
+.nk-sub{margin-top:clamp(18px,3vh,28px);max-width:46ch;font-size:clamp(15px,1.6vw,18px);
+  line-height:1.65;color:var(--muted);font-weight:500}
+
+/* ---------- reveal ---------- */
+.nk-reveal{opacity:0;transform:translateY(26px);
+  transition:opacity .9s ease,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.nk-hero.is-in .nk-reveal{opacity:1;transform:none}
+
+/* ---------- actions ---------- */
+.nk-hero__actions{margin-top:clamp(26px,4vh,38px);display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.nk-cta{position:relative;display:inline-flex;align-items:center;gap:11px;
+  padding:17px 28px;border-radius:999px;background:var(--porcelain);color:#07151a;
+  font-weight:800;font-size:16px;letter-spacing:.01em;will-change:transform;
+  box-shadow:0 18px 44px -12px rgba(46,230,200,.45),0 4px 14px rgba(0,0,0,.4)}
+.nk-cta__ring{position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid rgba(46,230,200,.0);
+  transition:border-color .35s ease}
+.nk-cta:hover .nk-cta__ring{border-color:rgba(46,230,200,.8)}
+.nk-cta__arrow{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.nk-cta:hover .nk-cta__arrow{transform:translateX(4px)}
+.nk-ghost{font-weight:700;font-size:15px;color:var(--porcelain);padding:10px 2px;
+  border-bottom:1.5px solid rgba(244,241,234,.35);transition:border-color .3s,color .3s}
+.nk-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- live status pill ---------- */
+.nk-status{margin-top:clamp(22px,3.5vh,32px);display:inline-flex;flex-wrap:wrap;align-items:center;gap:9px;
+  padding:11px 18px;border-radius:999px;background:var(--glass);
+  border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:13.5px;font-weight:600;color:var(--muted)}
+.nk-status__dot{width:9px;height:9px;border-radius:50%;background:#8a9494;flex:none;position:relative}
+.nk-status__dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid currentColor;opacity:0}
+.nk-status[data-state="open"] .nk-status__dot{background:var(--accent);color:var(--accent)}
+.nk-status[data-state="open"] .nk-status__dot::after{animation:nkPulse 2s ease-out infinite}
+.nk-status[data-state="soon"] .nk-status__dot{background:var(--gold);color:var(--gold)}
+.nk-status[data-state="closed"] .nk-status__dot{background:#e0655a;color:#e0655a}
+.nk-status__label{color:var(--porcelain);font-weight:800}
+@keyframes nkPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+
+/* ---------- molar stage ---------- */
+.nk-hero__stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:320px}
+.nk-molar{width:min(88%,540px);aspect-ratio:1;will-change:transform;}
+.nk-molar__svg{width:100%;height:100%;display:block;overflow:visible;
+  filter:drop-shadow(0 34px 54px rgba(0,0,0,.5));
+  animation:nkFloat 7s ease-in-out infinite;will-change:transform}
+@keyframes nkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.nk-orbit{transform-origin:240px 240px;will-change:transform}
+.nk-orbit--a{animation:nkSpin 46s linear infinite}
+.nk-orbit--b{animation:nkSpinRev 30s linear infinite}
+.nk-orbit--c{animation:nkSpin 70s linear infinite reverse}
+@keyframes nkSpin{to{transform:rotate(360deg)}}
+@keyframes nkSpinRev{from{transform:rotate(24deg)}to{transform:rotate(-336deg)}}
+.nk-scan{animation:nkScan 4.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+@keyframes nkScan{0%{transform:translateY(96px);opacity:0}14%{opacity:1}52%{transform:translateY(300px);opacity:1}66%,100%{transform:translateY(392px);opacity:0}}
+.nk-molar__shadow{animation:nkShadow 7s ease-in-out infinite;transform-origin:240px 408px}
+@keyframes nkShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.72}}
+.nk-particle{animation:nkDrift 5.5s ease-in-out infinite}
+.nk-particle--2{animation-delay:-1.4s}.nk-particle--3{animation-delay:-2.6s}
+.nk-particle--4{animation-delay:-.8s}.nk-particle--5{animation-delay:-3.4s}
+@keyframes nkDrift{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(-12px);opacity:.45}}
+
+/* ---------- glass rating card + chip ---------- */
+.nk-card{position:absolute;left:0;bottom:6%;display:flex;align-items:center;gap:16px;
+  padding:16px 20px;border-radius:20px;background:rgba(10,26,32,.55);
+  border:1px solid rgba(244,241,234,.18);backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:0 24px 50px -18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14)}
+.nk-card__score{font-family:var(--serif);font-size:44px;font-weight:500;line-height:1;color:var(--porcelain)}
+.nk-card__meta{display:flex;flex-direction:column;gap:3px}
+.nk-card__stars{display:flex;gap:2px}
+.nk-card__reviews{font-size:13px;font-weight:800;letter-spacing:.04em}
+.nk-card__doctor{font-size:12px;color:var(--muted);font-weight:600}
+.nk-chip{position:absolute;top:4%;right:0;display:inline-flex;align-items:center;gap:9px;
+  padding:10px 16px;border-radius:999px;background:rgba(10,26,32,.5);
+  border:1px solid rgba(244,241,234,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.nk-chip__pulse{width:8px;height:8px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 0 rgba(233,196,106,.55);animation:nkChip 2.4s ease-out infinite}
+@keyframes nkChip{70%{box-shadow:0 0 0 9px rgba(233,196,106,0)}100%{box-shadow:0 0 0 0 rgba(233,196,106,0)}}
+
+/* ---------- marquee ---------- */
+.nk-marquee{position:relative;z-index:2;border-top:1px solid var(--line);
+  background:rgba(6,16,20,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  overflow:hidden;padding:15px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.nk-marquee__track{display:flex;align-items:center;gap:34px;width:max-content;white-space:nowrap;
+  font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.72);
+  animation:nkMarquee 30s linear infinite;will-change:transform}
+.nk-marquee__track i{font-style:normal;color:var(--accent);font-size:10px}
+.nk-marquee:hover .nk-marquee__track{animation-play-state:paused}
+@keyframes nkMarquee{to{transform:translateX(-50%)}}
+
+/* ---------- tablet / mobile: first-viewport WOW ---------- */
+@media (max-width:900px){
+  .nk-hero__inner{grid-template-columns:1fr;align-content:start;gap:0;
+    padding:64px 22px 20px}
+  .nk-hero__stage{order:-1;min-height:0;margin:-6px auto -8px;width:100%}
+  .nk-molar{width:min(62vw,300px)}
+  .nk-card{left:auto;right:0;bottom:2%;padding:12px 16px;border-radius:16px;gap:12px}
+  .nk-card__score{font-size:34px}
+  .nk-chip{top:0;right:auto;left:0;padding:8px 13px;font-size:10px}
+  .nk-headline{font-size:clamp(46px,13.5vw,72px)}
+  .nk-eyebrow{font-size:10px;letter-spacing:.2em}
+  .nk-sub{font-size:15px}
+  .nk-hud__rail,.nk-hud__tag--bl{display:none}
+  .nk-hud__tag{font-size:9px;letter-spacing:.16em}
+  .nk-hero__glow{right:-34%;top:-4%}
+}
+@media (max-width:430px){
+  .nk-card__doctor{display:none}
+  .nk-cta{padding:16px 24px;font-size:15px}
+  .nk-status{font-size:12.5px;padding:10px 15px}
+  .nk-hud__tag--tl{left:28px}.nk-hud__tag--tr{display:none}
+}
+/* short landscape phones: never clip the CTA */
+@media (max-height:560px) and (orientation:landscape){
+  .nk-hero__inner{grid-template-columns:1.1fr .9fr;padding-top:52px}
+  .nk-hero__stage{order:0}.nk-molar{width:min(52vh,300px)}
+  .nk-headline{font-size:clamp(38px,7.5vw,64px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .nk-hero *, .nk-hero *::before, .nk-hero *::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+  .nk-reveal,.nk-headline .nk-char{opacity:1;transform:none}
+  .nk-marquee__track{animation:none}
+}

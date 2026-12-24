@@ -1,0 +1,347 @@
+<!-- NK Smile chrome: preloader/wipe/search (lane03) + glass header/mega/drawer/footer/sticky bar (lane08). {{R}} = depth prefix, {{MAPS}} = Maps URL, both substituted by build.py shell(). -->
+<!--NAV-->
+<!-- ══════════ PRELOADER ══════════ -->
+<div class="nk-preloader" id="nkPreloader" role="status" aria-label="Loading NK Smile">
+  <div class="nk-curtain nk-curtain--l" aria-hidden="true"></div>
+  <div class="nk-curtain nk-curtain--r" aria-hidden="true"></div>
+  <div class="nk-preloader__core">
+    <div class="nk-orbit" aria-hidden="true">
+      <svg viewBox="0 0 120 120" fill="none">
+        <circle class="nk-orbit__ring nk-orbit__ring--1" cx="60" cy="60" r="54"/>
+        <circle class="nk-orbit__ring nk-orbit__ring--2" cx="60" cy="60" r="42"/>
+        <circle class="nk-orbit__dot" cx="60" cy="6" r="2.6"/>
+        <path class="nk-orbit__smile" d="M38 68c6 9 14 13 22 13s16-4 22-13"/>
+        <path class="nk-orbit__n" d="M46 62V42l14 14V42M62 62l12-20M62 52l12 10"/>
+      </svg>
+    </div>
+    <p class="nk-preloader__word"><span>NK</span> SMILE</p>
+    <p class="nk-preloader__tamil" lang="ta">புன்னகை · சென்னை</p>
+    <p class="nk-preloader__pct"><span id="nkPct">0</span><i>%</i></p>
+  </div>
+  <div class="nk-preloader__bar" aria-hidden="true"><span id="nkBar"></span></div>
+  <button class="nk-preloader__skip" id="nkSkip" type="button">Skip</button>
+</div>
+
+<!-- ══════════ PAGE-TRANSITION WIPE ══════════ -->
+<div class="nk-wipe" id="nkWipe" aria-hidden="true">
+  <span class="nk-wipe__panel"></span><span class="nk-wipe__panel"></span><span class="nk-wipe__panel"></span>
+  <span class="nk-wipe__mark">NK<em>·</em>SMILE</span>
+</div>
+
+<header class="nk8-header" id="nk8-header">
+  <div class="nk8-progress" aria-hidden="true"><span id="nk8-progress-bar"></span></div>
+  <div class="nk8-header__inner">
+
+    <a class="nk8-brand" href="{{R}}index.html" aria-label="NK Smile and Profile Dental Clinic and Orthodontic Center — home">
+      <span class="nk8-brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img" focusable="false">
+          <defs>
+            <linearGradient id="nk8-logo-grad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#2ee6c8"/><stop offset=".52" stop-color="#0e8c8f"/>
+              <stop offset="1" stop-color="#6d5cff"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="44" height="44" rx="14" fill="url(#nk8-logo-grad)"/>
+          <path d="M14 15v18M14 15l10 10M24 15v18" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M30.5 27.5c1.6 3.4 4.4 5.2 7.5 5.2" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="38.5" cy="13.5" r="2.4" fill="#ffe9a8"/>
+        </svg>
+      </span>
+      <span class="nk8-brand__type">
+        <span class="nk8-brand__name">NK <strong>SMILE</strong></span>
+        <span class="nk8-brand__sub">Profile Dental &amp; Orthodontic Center</span>
+        <span class="nk8-brand__tamil" lang="ta">நிக் ஸ்மைல் · திருவல்லிக்கேணி</span>
+      </span>
+    </a>
+
+    <nav class="nk8-nav" aria-label="Primary">
+      <a class="nk8-nav__link" href="{{R}}about.html">About</a>
+
+      <div class="nk8-mega" id="nk8-mega">
+        <button class="nk8-nav__link nk8-mega__btn" type="button" aria-expanded="false" aria-controls="nk8-mega-panel">
+          Treatments <i aria-hidden="true"></i>
+        </button>
+        <div class="nk8-mega__panel" id="nk8-mega-panel" aria-label="Treatments">
+          <div class="nk8-mega__col">
+            <p class="nk8-mega__head">Restore</p>
+            <a href="{{R}}treatments/root-canal.html">Painless Root Canal<span>Save a painful tooth</span></a>
+            <a href="{{R}}treatments/dental-implants.html">Dental Implants<span>Fixed missing-tooth replacement</span></a>
+            <a href="{{R}}treatments/crowns.html">Dental Crowns<span>Strength for weakened teeth</span></a>
+            <a href="{{R}}treatments/crowns-and-bridges.html">Crowns &amp; Bridges<span>Fixed, no-surgery options</span></a>
+            <a href="{{R}}treatments/dentures.html">Dentures<span>Comfortable full-arch care</span></a>
+          </div>
+          <div class="nk8-mega__col">
+            <p class="nk8-mega__head">Everyday care</p>
+            <a href="{{R}}treatments/dental-checkup.html">Dental Check-up<span>Examination &amp; honest plan</span></a>
+            <a href="{{R}}treatments/cleaning-and-scaling.html">Cleaning &amp; Scaling<span>Tartar, stains, fresh gums</span></a>
+            <a href="{{R}}treatments/fillings.html">Tooth Fillings<span>Tooth-coloured repair</span></a>
+            <a href="{{R}}treatments/gum-care.html">Gum Care<span>Bleeding-gum treatment</span></a>
+            <a href="{{R}}treatments/tooth-extraction.html">Tooth Extraction<span>Gentle removal, clear aftercare</span></a>
+            <a href="{{R}}treatments/kids-dentistry.html">Kids Dentistry<span>Patient, friendly visits</span></a>
+          </div>
+          <div class="nk8-mega__col">
+            <p class="nk8-mega__head">Align &amp; brighten</p>
+            <a href="{{R}}treatments/orthodontics.html">Orthodontics &amp; Braces<span>Straighten teeth, fix the bite</span></a>
+            <a href="{{R}}treatments/aligners.html">Clear Aligners<span>Confirm suitability on call</span></a>
+            <a href="{{R}}treatments/teeth-whitening.html">Teeth Whitening<span>After a suitability check</span></a>
+            <a class="nk8-mega__all" href="{{R}}treatments.html">All treatments →<span>The complete list</span></a>
+          </div>
+          <aside class="nk8-mega__feature">
+            <p class="nk8-mega__stars" aria-label="Rated 5.0 from 308 Google reviews">★★★★★ <b>5.0</b> · 308 reviews</p>
+            <p>Mon–Sat 10 AM–1 PM &amp; 5:30–10 PM<br>Sunday 10 AM–1 PM</p>
+            <p class="nk8-status" data-nk8-status><span class="nk8-status__dot" aria-hidden="true"></span><span data-nk8-status-text>Call for today’s session</span></p>
+            <a class="nk8-mega__call" href="tel:+919840862273">Call 098408 62273 →</a>
+          </aside>
+        </div>
+      </div>
+
+      <a class="nk8-nav__link" href="{{R}}doctors.html">Doctors</a>
+      <a class="nk8-nav__link" href="{{R}}reviews.html">Reviews</a>
+      <a class="nk8-nav__link" href="{{R}}gallery.html">Gallery</a>
+      <a class="nk8-nav__link" href="{{R}}guides.html">Guides</a>
+      <a class="nk8-nav__link" href="{{R}}smile-tools.html">Smile Tools</a>
+      <a class="nk8-nav__link" href="{{R}}faq.html">FAQ</a>
+      <a class="nk8-nav__link" href="{{R}}contact.html">Contact</a>
+    </nav>
+
+    <div class="nk8-header__actions">
+      <p class="nk8-status nk8-status--header" data-nk8-status>
+        <span class="nk8-status__dot" aria-hidden="true"></span>
+        <span data-nk8-status-text>Mon–Sat till 10 PM</span>
+      </p>
+      <button class="nk8-search-btn" id="nkSearchBtn" type="button" aria-label="Search NK Smile (Ctrl K)" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+      <a class="nk8-call-chip" href="tel:+919840862273">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span><small>Call the clinic</small><b>098408 62273</b></span>
+      </a>
+      <a class="nk8-cta" href="{{R}}appointment.html">Book a visit</a>
+      <button class="nk8-burger" id="nk8-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nk8-drawer">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ───────────────────────── 2 · MOBILE DRAWER ───────────────────────── -->
+<div class="nk8-scrim" id="nk8-scrim" hidden></div>
+<aside class="nk8-drawer" id="nk8-drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert>
+  <div class="nk8-drawer__top">
+    <span class="nk8-drawer__brand">NK <strong>SMILE</strong> <em lang="ta">நிக் ஸ்மைல்</em></span>
+    <button class="nk8-drawer__close" id="nk8-drawer-close" type="button" aria-label="Close menu">✕</button>
+  </div>
+
+  <p class="nk8-status nk8-status--drawer" data-nk8-status>
+    <span class="nk8-status__dot" aria-hidden="true"></span>
+    <span data-nk8-status-text>Mon–Sat 10–1 &amp; 5:30–10 PM · Sun 10–1</span>
+  </p>
+
+  <nav class="nk8-drawer__nav" aria-label="Mobile">
+    <a href="{{R}}index.html"><i>01</i>Home</a>
+    <a href="{{R}}about.html"><i>02</i>About</a>
+    <details class="nk8-drawer__treat">
+      <summary><i>03</i>Treatments <span aria-hidden="true">＋</span></summary>
+      <div class="nk8-drawer__sub">
+        <a href="{{R}}treatments/root-canal.html">Painless Root Canal</a>
+        <a href="{{R}}treatments/dental-implants.html">Dental Implants</a>
+        <a href="{{R}}treatments/cleaning-and-scaling.html">Cleaning &amp; Scaling</a>
+        <a href="{{R}}treatments/crowns.html">Dental Crowns</a>
+        <a href="{{R}}treatments/fillings.html">Tooth Fillings</a>
+        <a href="{{R}}treatments/orthodontics.html">Orthodontics &amp; Braces</a>
+        <a href="{{R}}treatments/aligners.html">Clear Aligners</a>
+        <a href="{{R}}treatments/teeth-whitening.html">Teeth Whitening</a>
+        <a href="{{R}}treatments/kids-dentistry.html">Kids Dentistry</a>
+        <a href="{{R}}treatments.html" class="nk8-drawer__all">All 14 treatments →</a>
+      </div>
+    </details>
+    <a href="{{R}}doctors.html"><i>04</i>Doctors</a>
+    <a href="{{R}}reviews.html"><i>05</i>Reviews <small>★ 5.0 · 308</small></a>
+    <a href="{{R}}gallery.html"><i>06</i>Gallery</a>
+    <a href="{{R}}guides.html"><i>07</i>Guides</a>
+    <a href="{{R}}smile-tools.html"><i>08</i>Smile Tools</a>
+    <a href="{{R}}faq.html"><i>09</i>FAQ</a>
+    <a href="{{R}}contact.html"><i>10</i>Contact</a>
+  </nav>
+
+  <div class="nk8-drawer__foot">
+    <p class="nk8-drawer__hours">No 21/2, Triplicane High Rd, Anna Salai,<br>Triplicane, Chennai 600005<br>Mon–Sat 10 AM–1 PM &amp; 5:30–10 PM · Sun 10 AM–1 PM</p>
+    <div class="nk8-drawer__btns">
+      <a class="nk8-cta nk8-cta--big" href="tel:+919840862273">Call 098408 62273</a>
+      <a class="nk8-cta nk8-cta--ghost nk8-cta--big" href="{{MAPS}}" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════ SEARCH OVERLAY ══════════ -->
+<div class="nk-search" id="nkSearch" role="dialog" aria-modal="true" aria-label="Search NK Smile" hidden>
+  <div class="nk-search__backdrop" data-nk-search-close></div>
+  <div class="nk-search__box">
+    <label class="nk-search__field">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="nkSearchInput" type="search" placeholder="Search treatments, doctors, guides…" autocomplete="off" aria-label="Search">
+      <kbd>ESC</kbd>
+    </label>
+    <ul class="nk-search__results" id="nkSearchResults" aria-label="Results"></ul>
+    <p class="nk-search__hint">↑↓ navigate · Enter open · or call <a href="tel:+919840862273">098408 62273</a></p>
+  </div>
+</div>
+
+<!--/NAV-->
+<!--FOOTER-->
+<footer class="nk8-footer">
+  <div class="nk8-footer__glow" aria-hidden="true"></div>
+  <div class="nk8-footer__inner">
+    <p class="nk8-footer__kicker">NK Smile · Triplicane · Chennai</p>
+    <div class="nk8-footer__word">Your best<br><em>profile</em> starts here.</div>
+    <p class="nk8-footer__tamil" lang="ta">நிக் ஸ்மைல் அண்ட் ப்ரோஃபைல் டெண்ட்டா கிளினிக் &amp; ஆர்த்தோடோன்டிக் சென்டர்</p>
+
+    <div class="nk8-footer__grid">
+      <div>
+        <h3>Visit</h3>
+        <p>No 21/2, Triplicane High Rd, Anna Salai, Triplicane, Chennai, Tamil Nadu 600005</p>
+        <p>Plus code 377F+JJ Chennai</p>
+        <a href="{{MAPS}}" target="_blank" rel="noopener">Directions on Google Maps →</a>
+      </div>
+      <div>
+        <h3>Call &amp; hours</h3>
+        <a class="nk8-footer__phone" href="tel:+919840862273">098408 62273</a>
+        <p class="nk8-status" data-nk8-status><span class="nk8-status__dot" aria-hidden="true"></span><span data-nk8-status-text>Call for today’s session</span></p>
+        <ul class="nk8-footer__hours">
+          <li><span>Mon – Sat</span><b>10 AM–1 PM · 5:30–10 PM</b></li>
+          <li><span>Sunday</span><b>10 AM–1 PM</b></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Treatments</h3>
+        <a href="{{R}}treatments/root-canal.html">Painless Root Canal</a>
+        <a href="{{R}}treatments/dental-implants.html">Dental Implants</a>
+        <a href="{{R}}treatments/orthodontics.html">Orthodontics &amp; Braces</a>
+        <a href="{{R}}treatments/cleaning-and-scaling.html">Cleaning &amp; Scaling</a>
+        <a href="{{R}}treatments/crowns.html">Dental Crowns</a>
+        <a href="{{R}}treatments.html">All treatments →</a>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <a href="{{R}}about.html">About</a>
+        <a href="{{R}}doctors.html">Doctors</a>
+        <a href="{{R}}reviews.html">Reviews ★ 5.0</a>
+        <a href="{{R}}gallery.html">Gallery</a>
+        <a href="{{R}}smile-tools.html">Smile Tools</a>
+        <a href="{{R}}appointment.html">Appointment</a>
+        <a href="{{R}}faq.html">FAQ</a>
+        <a href="{{R}}cost-guidance.html">Cost Guidance</a>
+        <a href="{{R}}guides.html">Guides</a>
+        <a href="{{R}}contact.html">Contact</a>
+      </div>
+    </div>
+
+    <p class="nk8-footer__note">Rated 5.0 on Google · 308 reviews. Imagery illustrates modern dental care and settings. Treatment availability and cost are confirmed after examination — call 098408 62273.</p>
+    <div class="nk8-footer__bar">
+      <span>© <span data-nk8-year>2026</span> NK Smile and Profile Dental Clinic &amp; Orthodontic Center</span>
+      <span class="nk8-footer__legal"><a href="{{R}}privacy.html">Privacy</a><a href="{{R}}terms.html">Terms</a><a href="#nk8-header" data-nk8-top>Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ───────────────── 4 · STICKY MOBILE CALL / DIRECTIONS BAR ───────────────── -->
+<nav class="nk8-mobilebar" aria-label="Quick actions">
+  <a class="nk8-mobilebar__call" href="tel:+919840862273">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+    <span><small data-nk8-status-text>Call the clinic</small><b>098408 62273</b></span>
+  </a>
+  <a class="nk8-mobilebar__dir" href="{{MAPS}}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+    <span><small>Triplicane, Chennai</small><b>Directions</b></span>
+  </a>
+</nav>
+
+<!-- ───────────────────────── 5 · BEHAVIOUR (append to site.js) ─────────────────────────
+     Live status uses Asia/Kolkata wall-clock regardless of visitor timezone.
+     Sessions: Mon–Sat 10:00–13:00 & 17:30–22:00 · Sun 10:00–13:00. -->
+<script>
+(function(){if(window.__nk8)return;window.__nk8=1;
+var $=function(s,c){return (c||document).querySelector(s)},
+    $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* live open-status pill(s) */
+var SESS={0:[[600,780]],1:[[600,780],[1050,1320]],2:[[600,780],[1050,1320]],
+          3:[[600,780],[1050,1320]],4:[[600,780],[1050,1320]],
+          5:[[600,780],[1050,1320]],6:[[600,780],[1050,1320]]};
+function fmt(m){var h=Math.floor(m/60),mm=m%60,ap=h>=12?'PM':'AM';h=h%12||12;
+  return h+(mm?':'+(mm<10?'0':'')+mm:'')+' '+ap}
+function status(){
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',
+    weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),
+      g=function(t){return parts.filter(function(p){return p.type===t})[0].value},
+      day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),
+      now=(+g('hour'))*60+(+g('minute')),today=SESS[day],i,s;
+  for(i=0;i<today.length;i++){s=today[i];
+    if(now>=s[0]&&now<s[1])return{state:'open',text:'Open now · closes '+fmt(s[1])};
+    if(now<s[0])return{state:(s[0]-now<=60?'soon':'closed'),
+      text:'Opens today '+fmt(s[0])};}
+  var nd=(day+1)%7;
+  return{state:'closed',text:'Opens '+(nd===1?'Monday':nd===0?'Sunday':'tomorrow')+' '+fmt(SESS[nd][0][0])};
+}
+function paintStatus(){var st=status();
+  $$('[data-nk8-status]').forEach(function(el){
+    el.setAttribute('data-state',st.state);
+    var t=$('[data-nk8-status-text]',el);if(t)t.textContent=st.text;});
+  var mb=$('.nk8-mobilebar [data-nk8-status-text]');
+  if(mb)mb.textContent=st.text;}
+paintStatus();setInterval(paintStatus,60000);
+
+/* scrolled shrink + gradient scroll progress (rAF-throttled) */
+var header=$('#nk8-header'),bar=$('#nk8-progress-bar'),tick=false;
+function onScroll(){if(tick)return;tick=true;requestAnimationFrame(function(){
+  var y=window.scrollY||0,h=document.documentElement.scrollHeight-innerHeight;
+  if(header)header.classList.toggle('is-scrolled',y>24);
+  if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,y/h):0)+')';
+  tick=false;});}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* mega-menu: hover/focus via CSS, click-toggle + Esc for touch/keyboard */
+var mega=$('#nk8-mega');
+if(mega){var btn=$('.nk8-mega__btn',mega);
+  btn.addEventListener('click',function(){
+    var open=mega.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded',String(open));});
+  mega.addEventListener('mouseleave',function(){
+    mega.classList.remove('is-open');btn.setAttribute('aria-expanded','false');});
+  document.addEventListener('click',function(e){
+    if(!mega.contains(e.target)){mega.classList.remove('is-open');
+      btn.setAttribute('aria-expanded','false');}});}
+
+/* drawer: scrim, Esc, focus return, scroll-lock, inert when closed */
+var burger=$('#nk8-burger'),drawer=$('#nk8-drawer'),scrim=$('#nk8-scrim'),
+    closeBtn=$('#nk8-drawer-close');
+function setDrawer(open){
+  if(!drawer)return;
+  drawer.classList.toggle('is-open',open);
+  drawer.setAttribute('aria-hidden',String(!open));
+  if(open){drawer.removeAttribute('inert')}else{drawer.setAttribute('inert','')}
+  if(scrim){scrim.hidden=!open;requestAnimationFrame(function(){
+    scrim.classList.toggle('is-on',open);});}
+  if(burger){burger.setAttribute('aria-expanded',String(open));
+    burger.setAttribute('aria-label',open?'Close menu':'Open menu');}
+  document.body.classList.toggle('nk8-locked',open);
+  if(open&&closeBtn)closeBtn.focus();else if(!open&&burger)burger.focus();}
+if(burger)burger.addEventListener('click',function(){
+  setDrawer(!drawer.classList.contains('is-open'));});
+if(closeBtn)closeBtn.addEventListener('click',function(){setDrawer(false)});
+if(scrim)scrim.addEventListener('click',function(){setDrawer(false)});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  if(drawer&&drawer.classList.contains('is-open'))setDrawer(false);
+  if(mega){mega.classList.remove('is-open');
+    $('.nk8-mega__btn',mega).setAttribute('aria-expanded','false');}});
+if(drawer)$$('a',drawer).forEach(function(a){
+  a.addEventListener('click',function(){setDrawer(false)});});
+
+/* active page + footer year */
+var path=location.pathname.replace(/\/$/,'/index.html');
+$$('.nk8-nav__link,.nk8-drawer__nav > a,.nk8-mega__col a').forEach(function(a){
+  try{if(new URL(a.href).pathname===path)a.setAttribute('aria-current','page')}catch(e){}});
+$$('[data-nk8-year]').forEach(function(el){
+  el.textContent=new Date().getFullYear();});
+})();
+</script>
+<!--/FOOTER-->

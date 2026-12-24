@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TEMPLATE: copy to site root as sitemap.xml ONLY after final page list is frozen.
+     Rules: absolute canonical URLs only (cleanUrls form, no .html), no 404/privacy-thin
+     duplicates, lastmod = real deploy date (YYYY-MM-DD), delete rows for pages not built,
+     add one row per built treatment/doctor/guide page. Replace BASE if production
+     domain differs from https://nk-smile-dental-clinic.vercel.app -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/treatments</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <!-- one row per treatment page, e.g. /treatments/orthodontics -->
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/about</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/doctors</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <!-- one row per doctor page, e.g. /doctors/<slug> -->
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/appointment</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/reviews</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/gallery</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/smile-tools</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/guides</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <!-- one row per guide page, e.g. /guides/<slug> -->
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/faq</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/contact</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/privacy</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://nk-smile-dental-clinic.vercel.app/terms</loc><lastmod>YYYY-MM-DD</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <!-- NEVER list: /404, query-string variants, .html duplicates -->
+</urlset>

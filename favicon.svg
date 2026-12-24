@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="aurora" x1="6" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2DD4BF"/>
+      <stop offset=".28" stop-color="#22D3EE"/>
+      <stop offset=".55" stop-color="#818CF8"/>
+      <stop offset=".78" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".12" r=".85">
+      <stop offset="0" stop-color="#7C3AED" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#0D9488" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#050A18" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#050A18"/>
+  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
+  <path d="M32 13.5c-2.6-2.1-5.4-3.2-8.4-2.6-4.7.9-7.5 4.7-6.8 9.8.5 3.4 2.1 5.5 3 8.6.7 2.7 1.2 7.8 1.8 11.3.4 2.4 3.5 2.8 4.5.6.8-2.1 1.4-5.9 5.9-5.9s5.1 3.8 5.9 5.9c1 2.2 4.1 1.8 4.5-.6.6-3.5 1.1-8.6 1.8-11.3.9-3.1 2.5-5.2 3-8.6.7-5.1-2.1-8.9-6.8-9.8-3-.6-5.8.5-8.4 2.6Z" fill="url(#aurora)"/>
+  <circle cx="50.5" cy="13.5" r="3.2" fill="#FBBF24"/>
+</svg>

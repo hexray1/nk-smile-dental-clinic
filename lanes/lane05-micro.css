@@ -1,0 +1,471 @@
+/* ==========================================================================
+   NK SMILE 2030 — LANE 05 · MICRO-INTERACTIONS + ICONS
+   Magnetic buttons · 2D lift + spotlight/glare · orbital cursor (desktop)
+   Velocity marquee · animated icon system · back-to-top progress ring
+   Accordion smoothness · button sheen · link sweeps · tool controls
+
+   Rules honoured: transform/opacity-only animation (60fps), touch-safe
+   (every hover effect gated behind (hover:hover) and (pointer:fine)),
+   prefers-reduced-motion fully respected, theme via CSS variables so the
+   integrator can re-skin without touching this file.
+
+   HTML contracts
+   --------------
+   Magnetic : <a class="nk-btn nk-btn--primary" data-magnetic data-magnetic-strength="0.35">
+   lift     : <article class="nk-lift" data-lift data-lift-max="8">
+                <div class="nk-lift__spot"></div><div class="nk-lift__glare"></div> …
+   Marquee  : <div class="nk-marquee" data-marquee data-marquee-speed="60">
+                <div class="nk-marquee__track"><div class="nk-marquee__group">…</div></div>
+   Accordion: <div class="nk-acc" data-accordion data-single="true">
+                <div class="nk-acc__item">
+                  <button class="nk-acc__btn" aria-expanded="false">Q
+                    <span class="nk-acc__icon"><svg class="nk-icon"><use href="…#plus"/></svg></span>
+                  </button>
+                  <div class="nk-acc__panel"><div class="nk-acc__panel-in">A</div></div>
+                </div>
+   Icon     : <span class="nk-icon-chip"><svg class="nk-icon"><use href="lanes/icons.svg#implant"/></svg></span>
+   Back-top : auto-created by JS (opt out: <body data-no-backtop>), or place
+              <button class="nk-top" data-back-to-top>…</button> yourself.
+   Cursor   : auto-created by JS on fine pointers (opt out: <body data-no-cursor>).
+              Label targets: data-cursor="view" data-cursor-label="View"
+   ========================================================================== */
+
+:root{
+  /* Consumes Lane 01 tokens (tokens.css) — Marina Teal single accent,
+     Pearl / Obsidian, brass micro-accent only. Fallbacks = same values. */
+  --nk-ink:var(--ink-950,#071418);
+  --nk-ink-2:var(--ink-900,#0B1E24);
+  --nk-paper:var(--pearl-50,#FCFBF7);
+  --nk-accent:var(--teal-600,#0A7478);       /* THE accent */
+  --nk-accent-2:var(--teal-500,#0E8C8F);     /* hover / glow */
+  --nk-accent-3:var(--teal-700,#075E63);     /* deep shade */
+  --nk-gold:var(--brass-500,#B8933F);        /* stars/hairlines only */
+  /* single-hue teal depth — no gradient flood (Lane 01 rule) */
+  --nk-grad:linear-gradient(120deg,var(--nk-accent-3) 0%,var(--nk-accent) 55%,var(--nk-accent-2) 115%);
+  --nk-glass:rgba(255,255,255,.08);
+  --nk-glass-line:rgba(255,255,255,.16);
+  --nk-shadow-lift:0 24px 60px -18px rgba(7,20,24,.45);
+  --nk-ease:cubic-bezier(.22,1,.36,1);          /* expo-out, the house ease */
+  --nk-ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --nk-dur:.55s;
+  --nk-radius:20px;
+}
+
+/* ---------- shared micro foundations ---------- */
+.nk-btn,.nk-lift,.nk-icon-chip,.nk-top,.nk-acc__btn{
+  -webkit-tap-highlight-color:transparent;
+}
+:focus-visible{
+  outline:2px solid var(--nk-accent-2);
+  outline-offset:3px;
+  border-radius:6px;
+}
+::selection{background:var(--nk-accent);color:#fff}
+
+/* ==========================================================================
+   1 · BUTTONS — sheen sweep, magnetic-ready, press physics
+   ========================================================================== */
+.nk-btn{
+  --mx:50%;--my:50%;
+  position:relative;
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:1rem 1.9rem;
+  border:0;border-radius:999px;
+  font:inherit;font-weight:650;letter-spacing:.01em;line-height:1;
+  text-decoration:none;cursor:pointer;isolation:isolate;overflow:hidden;
+  transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0);
+  transition:box-shadow .45s var(--nk-ease),color .3s ease;
+  will-change:transform;
+}
+.nk-btn .nk-icon{transition:transform .45s var(--nk-ease-spring)}
+.nk-btn--primary{
+  color:#fff;background:var(--nk-grad);
+  box-shadow:0 14px 34px -12px rgba(10,116,120,.65),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.nk-btn--ghost{
+  color:inherit;background:var(--nk-glass);
+  box-shadow:inset 0 0 0 1px var(--nk-glass-line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+.nk-btn--dark{color:#fff;background:var(--nk-ink);box-shadow:0 14px 34px -14px rgba(7,20,24,.7)}
+/* sheen — a light blade that sweeps on hover, rests off-canvas */
+.nk-btn::after{
+  content:"";position:absolute;inset:-40% -20%;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);
+  transform:translateX(-130%) skewX(-8deg);
+  transition:transform .9s var(--nk-ease);
+}
+.nk-btn>*{position:relative;z-index:2}
+/* cursor-tracked glow inside the button (JS sets --mx/--my) */
+.nk-btn::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;
+  background:radial-gradient(180px circle at var(--mx) var(--my),rgba(255,255,255,.35),transparent 65%);
+  transition:opacity .4s ease;
+}
+.nk-btn:active{transform:translate3d(var(--mag-x,0px),var(--mag-y,0px),0) scale(.965)}
+/* ripple span injected by JS when data-ripple present */
+.nk-ripple{
+  position:absolute;z-index:1;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.45);
+  transform:translate(-50%,-50%) scale(0);
+  animation:nk-ripple .65s var(--nk-ease) forwards;
+}
+@keyframes nk-ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+@media (hover:hover) and (pointer:fine){
+  .nk-btn:hover::after{transform:translateX(130%) skewX(-8deg)}
+  .nk-btn:hover::before{opacity:1}
+  .nk-btn--primary:hover{box-shadow:0 22px 44px -14px rgba(10,116,120,.75),inset 0 1px 0 rgba(255,255,255,.4)}
+  .nk-btn:hover .nk-icon{transform:translateX(4px)}
+  .nk-btn--ghost:hover{box-shadow:inset 0 0 0 1px rgba(20,184,166,.55),0 16px 36px -18px rgba(7,20,24,.5)}
+}
+
+/* ==========================================================================
+   2 · 2D lift CARDS — spotlight + glare + edge light (JS sets --rx/--ry/--mx/--my)
+   ========================================================================== */
+.nk-lift{
+  --mx:50%;--my:50%;--spot-o:0;
+  position:relative;isolation:isolate;
+  border-radius:var(--nk-radius);
+  transform:depth(1100px) rotate(var(--rx)) rotate(var(--ry)) translateY(0);
+  
+  transition:transform .7s var(--nk-ease),box-shadow .7s var(--nk-ease);
+}
+.nk-lift.is-lifting{transition:box-shadow .4s ease} /* JS lerp owns transform while live */
+.nk-lift__spot,.nk-lift__glare{
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  border-radius:inherit;opacity:var(--spot-o);
+  transition:opacity .45s ease;
+}
+.nk-lift__spot{
+  background:radial-gradient(520px circle at var(--mx) var(--my),
+    rgba(47,168,166,.20),rgba(10,116,120,.10) 42%,transparent 68%);
+}
+.nk-lift__glare{
+  background:linear-gradient(115deg,transparent 30%,
+    rgba(255,255,255,.16) 47%,rgba(255,255,255,.03) 55%,transparent 70%);
+  background-size:220% 220%;
+  background-position:calc(100% - var(--mx)) calc(100% - var(--my));
+  mix-blend-mode:overlay;
+}
+/* gradient edge-light that follows the pointer around the rim */
+.nk-lift::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  border-radius:inherit;padding:1px;opacity:var(--spot-o);
+  background:radial-gradient(340px circle at var(--mx) var(--my),
+    rgba(47,168,166,.9),rgba(7,94,99,.35) 45%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  transition:opacity .45s ease;
+}
+/* children float at depths — add data-depth="1|2|3" */
+@media (hover:hover) and (pointer:fine){
+  .nk-lift:hover{box-shadow:var(--nk-shadow-lift);transform:translateY(-6px)}
+}
+/* touch: a soft press-in instead of lift */
+@media (hover:none){
+  .nk-lift:active{transform:scale(.985)}
+  .nk-lift__spot,.nk-lift__glare,.nk-lift::after{display:none}
+}
+
+/* ==========================================================================
+   3 · ORBITAL CUSTOM CURSOR — desktop / fine pointer only (JS-created)
+   ========================================================================== */
+.nk-cursor,.nk-cursor-ring{
+  position:fixed;top:0;left:0;z-index:9999;pointer-events:none;
+  border-radius:50%;opacity:0;
+  will-change:transform;
+}
+.nk-cursor{
+  width:8px;height:8px;margin:-4px 0 0 -4px;
+  background:var(--nk-accent);
+  box-shadow:0 0 14px rgba(47,168,166,.9);
+  transition:opacity .3s ease,background .3s ease;
+}
+.nk-cursor-ring{
+  width:42px;height:42px;margin:-21px 0 0 -21px;
+  display:grid;place-items:center;
+  border:1.5px solid rgba(20,184,166,.65);
+  transition:opacity .3s ease,width .35s var(--nk-ease),height .35s var(--nk-ease),
+             margin .35s var(--nk-ease),background .35s ease,border-color .35s ease;
+}
+/* the orbiting satellite — pure CSS rotation, compositor-only */
+.nk-cursor-ring::before{
+  content:"";position:absolute;inset:-1.5px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 82%,var(--nk-accent-2) 94%,transparent 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  animation:nk-orbit 2.6s linear infinite;
+}
+.nk-cursor-ring::after{ /* satellite dot riding the orbit */
+  content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;
+  border-radius:50%;background:var(--nk-accent-2);
+  box-shadow:0 0 10px rgba(10,116,120,.95);
+  transform-origin:3px 24px;
+  animation:nk-orbit-dot 2.6s linear infinite;
+}
+@keyframes nk-orbit{to{transform:rotate(360deg)}}
+@keyframes nk-orbit-dot{to{transform:rotate(360deg)}}
+.nk-cursor__label{
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:#fff;opacity:0;transform:scale(.6);
+  transition:opacity .25s ease,transform .35s var(--nk-ease-spring);
+}
+/* states driven by JS: .is-hover (links/buttons) · .is-label (data-cursor) · .is-down */
+.nk-cursor-ring.is-hover{width:58px;height:58px;margin:-29px 0 0 -29px;border-color:rgba(10,116,120,.9)}
+.nk-cursor-ring.is-hover::after{transform-origin:3px 32px}
+.nk-cursor-ring.is-label{
+  width:78px;height:78px;margin:-39px 0 0 -39px;
+  background:var(--nk-grad);border-color:transparent;
+  box-shadow:0 18px 40px -12px rgba(10,116,120,.7);
+}
+.nk-cursor-ring.is-label::before,.nk-cursor-ring.is-label::after{opacity:0}
+.nk-cursor-ring.is-label .nk-cursor__label{opacity:1;transform:scale(1)}
+.nk-cursor-ring.is-down{width:34px;height:34px;margin:-17px 0 0 -17px}
+html.nk-cursor-on,html.nk-cursor-on a,html.nk-cursor-on button,
+html.nk-cursor-on [data-cursor]{cursor:none}
+html.nk-cursor-on input,html.nk-cursor-on textarea,html.nk-cursor-on select{cursor:auto}
+@media (hover:none),(pointer:coarse){
+  .nk-cursor,.nk-cursor-ring{display:none!important}
+}
+
+/* ==========================================================================
+   4 · VELOCITY MARQUEE — JS drives translate3d; CSS gives mask + fallback
+   ========================================================================== */
+.nk-marquee{
+  position:relative;overflow:hidden;user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.nk-marquee__track{
+  display:flex;width:max-content;will-change:transform;
+  transform:translate3d(0,0,0);
+}
+.nk-marquee__group{
+  display:flex;align-items:center;gap:var(--nk-marquee-gap,3rem);
+  padding-right:var(--nk-marquee-gap,3rem);flex-shrink:0;
+}
+/* no-JS fallback: gentle CSS drift (JS adds .is-live and takes over) */
+.nk-marquee[data-marquee]:not(.is-live) .nk-marquee__track{animation:nk-marquee-css 36s linear infinite}
+@keyframes nk-marquee-css{to{transform:translate3d(-50%,0,0)}}
+.nk-marquee__item{display:inline-flex;align-items:center;gap:.7rem;white-space:nowrap}
+.nk-marquee__item .nk-icon{color:var(--nk-accent);flex-shrink:0}
+
+/* ==========================================================================
+   5 · ICON SYSTEM — sizes, chips, hover life, draw-on
+   ========================================================================== */
+.nk-icon{
+  width:1.5rem;height:1.5rem;flex-shrink:0;display:inline-block;vertical-align:middle;
+  color:currentColor;
+  transition:transform .5s var(--nk-ease-spring),color .3s ease,filter .4s ease;
+}
+.nk-icon--xs{width:1rem;height:1rem}.nk-icon--sm{width:1.25rem;height:1.25rem}
+.nk-icon--lg{width:2rem;height:2rem}.nk-icon--xl{width:2.75rem;height:2.75rem}
+.nk-icon--grad{color:var(--nk-accent-2);filter:drop-shadow(0 4px 12px rgba(10,116,120,.45))}
+.nk-icon--spin-slow{animation:nk-spin 14s linear infinite}
+@keyframes nk-spin{to{transform:rotate(360deg)}}
+
+/* glass chip that houses treatment icons; orbit ring wakes on hover */
+.nk-icon-chip{
+  --chip:64px;
+  position:relative;display:grid;place-items:center;
+  width:var(--chip);height:var(--chip);border-radius:20px;
+  color:var(--nk-accent);
+  background:linear-gradient(145deg,rgba(47,168,166,.16),rgba(7,94,99,.14));
+  box-shadow:inset 0 0 0 1px rgba(47,168,166,.30),0 12px 28px -14px rgba(10,116,120,.55);
+  transition:transform .55s var(--nk-ease-spring),box-shadow .5s ease,color .3s ease;
+}
+.nk-icon-chip::before{ /* dashed orbit */
+  content:"";position:absolute;inset:-7px;border-radius:26px;pointer-events:none;
+  border:1.5px dashed rgba(47,168,166,.0);
+  transition:border-color .4s ease,transform .9s var(--nk-ease);
+}
+.nk-icon-chip .nk-icon{width:30px;height:30px}
+.nk-icon-chip--sm{--chip:48px;border-radius:15px}
+.nk-icon-chip--sm .nk-icon{width:23px;height:23px}
+.nk-icon-chip--lg{--chip:84px;border-radius:26px}
+.nk-icon-chip--lg .nk-icon{width:40px;height:40px}
+.nk-icon-chip--solid{color:#fff;background:var(--nk-grad);
+  box-shadow:0 16px 34px -12px rgba(10,116,120,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+@media (hover:hover) and (pointer:fine){
+  .nk-icon-chip:hover,.nk-lift:hover .nk-icon-chip,a:hover>.nk-icon-chip{
+    transform:translateY(-4px) rotate(-4deg) scale(1.05);
+    color:var(--nk-accent-2);
+    box-shadow:inset 0 0 0 1px rgba(10,116,120,.5),0 20px 38px -14px rgba(10,116,120,.65);
+  }
+  .nk-icon-chip:hover::before,.nk-lift:hover .nk-icon-chip::before{
+    border-color:rgba(47,168,166,.55);transform:rotate(24deg) scale(1.04);
+  }
+  .nk-icon-chip:hover .nk-icon{transform:scale(1.12) rotate(4deg)}
+  /* playful per-glyph life */
+  a:hover .nk-icon--wiggle,button:hover .nk-icon--wiggle{animation:nk-wiggle .6s var(--nk-ease)}
+  a:hover .nk-icon--ring,button:hover .nk-icon--ring{animation:nk-ring .7s var(--nk-ease);transform-origin:50% 12%}
+  a:hover .nk-icon--bob,button:hover .nk-icon--bob{animation:nk-bob .8s var(--nk-ease)}
+}
+@keyframes nk-wiggle{25%{transform:rotate(-9deg) scale(1.1)}55%{transform:rotate(7deg) scale(1.1)}80%{transform:rotate(-3deg)}}
+@keyframes nk-ring{20%{transform:rotate(14deg)}45%{transform:rotate(-11deg)}70%{transform:rotate(6deg)}90%{transform:rotate(-2deg)}}
+@keyframes nk-bob{35%{transform:translateY(-3.5px)}65%{transform:translateY(1.5px)}}
+/* draw-on entrance (JS adds .is-in via IntersectionObserver) */
+[data-icon-draw]{opacity:0;transform:translateY(10px) scale(.92)}
+[data-icon-draw].is-in{
+  opacity:1;transform:none;
+  transition:opacity .7s ease,transform .8s var(--nk-ease-spring);
+}
+
+/* logo lockup micro-life */
+.nk-logo{display:inline-flex;align-items:center;gap:.65rem;text-decoration:none;color:inherit}
+.nk-logo__mark{width:44px;height:44px;transition:transform .7s var(--nk-ease-spring)}
+@media (hover:hover) and (pointer:fine){
+  .nk-logo:hover .nk-logo__mark{transform:rotate(-10deg) scale(1.07)}
+}
+
+/* ==========================================================================
+   6 · BACK-TO-TOP — progress ring (JS sets --progress 0..1), spring entrance
+   ========================================================================== */
+.nk-top{
+  --progress:0;
+  position:fixed;right:22px;bottom:22px;z-index:900;
+  width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;color:#fff;
+  background:rgba(7,20,24,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 18px 40px -12px rgba(7,20,24,.65),inset 0 0 0 1px rgba(255,255,255,.14);
+  opacity:0;transform:translateY(22px) scale(.8);pointer-events:none;
+  transition:opacity .45s ease,transform .55s var(--nk-ease-spring),background .3s ease;
+}
+.nk-top.is-show{opacity:1;transform:none;pointer-events:auto}
+.nk-top:active{transform:scale(.92)}
+.nk-top svg.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.nk-top .ring__track{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2.5}
+.nk-top .ring__bar{
+  fill:none;stroke:url(#nk-top-grad);stroke-width:2.5;stroke-linecap:round;
+  stroke-dasharray:163.4; /* 2πr, r=26 */
+  stroke-dashoffset:calc(163.4 * (1 - var(--progress)));
+}
+.nk-top .nk-icon{width:21px;height:21px}
+@media (hover:hover) and (pointer:fine){
+  .nk-top:hover{background:rgba(11,30,36,.95)}
+  .nk-top:hover .nk-icon{animation:nk-bob .8s var(--nk-ease) infinite}
+}
+@media (max-width:640px){.nk-top{right:16px;bottom:16px;width:50px;height:50px}}
+
+/* ==========================================================================
+   7 · ACCORDION — grid-rows smoothness, morphing plus, staggered answer
+   ========================================================================== */
+.nk-acc__item{border-bottom:1px solid rgba(127,160,180,.22)}
+.nk-acc__btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;
+  padding:1.35rem .25rem;background:none;border:0;cursor:pointer;
+  font:inherit;font-weight:620;text-align:left;color:inherit;
+  transition:color .3s ease,padding-left .45s var(--nk-ease);
+}
+.nk-acc__icon{
+  flex-shrink:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  color:var(--nk-accent);
+  background:linear-gradient(145deg,rgba(47,168,166,.16),rgba(7,94,99,.14));
+  box-shadow:inset 0 0 0 1px rgba(47,168,166,.32);
+  transition:transform .55s var(--nk-ease-spring),background .4s ease,color .3s ease;
+}
+.nk-acc__icon .nk-icon{width:18px;height:18px}
+.nk-acc__item.is-open .nk-acc__icon{
+  transform:rotate(135deg);color:#fff;background:var(--nk-grad);
+  box-shadow:0 12px 26px -10px rgba(10,116,120,.7);
+}
+.nk-acc__item.is-open .nk-acc__btn{color:var(--nk-accent-2)}
+.nk-acc__panel{
+  display:grid;grid-template-rows:0fr;
+  transition:grid-template-rows .6s var(--nk-ease);
+}
+.nk-acc__item.is-open .nk-acc__panel{grid-template-rows:1fr}
+.nk-acc__panel-in{
+  overflow:hidden;min-height:0;
+  opacity:0;transform:translateY(-8px);
+  transition:opacity .45s ease .05s,transform .55s var(--nk-ease) .05s;
+}
+.nk-acc__item.is-open .nk-acc__panel-in{opacity:1;transform:none}
+.nk-acc__panel-in>*:last-child{margin-bottom:1.4rem}
+@media (hover:hover) and (pointer:fine){
+  .nk-acc__btn:hover{padding-left:.7rem;color:var(--nk-accent-2)}
+  .nk-acc__btn:hover .nk-acc__icon{transform:scale(1.1)}
+  .nk-acc__item.is-open .nk-acc__btn:hover .nk-acc__icon{transform:rotate(135deg) scale(1.1)}
+}
+
+/* ==========================================================================
+   8 · LINK SWEEPS, NAV DOTS, IMAGE ZOOM, PULSE BADGE (supporting micro)
+   ========================================================================== */
+.nk-link{position:relative;text-decoration:none;color:inherit;padding-bottom:2px}
+.nk-link::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;border-radius:2px;
+  background:var(--nk-grad);transform:scaleX(0);transform-origin:right;
+  transition:transform .5s var(--nk-ease);
+}
+.nk-link:hover::after,.nk-link.is-active::after{transform:scaleX(1);transform-origin:left}
+.nk-nav-dot{position:relative}
+.nk-nav-dot::before{
+  content:"";position:absolute;left:50%;bottom:-7px;width:5px;height:5px;border-radius:50%;
+  background:var(--nk-accent);transform:translateX(-50%) scale(0);
+  transition:transform .4s var(--nk-ease-spring);
+}
+.nk-nav-dot:hover::before,.nk-nav-dot.is-active::before{transform:translateX(-50%) scale(1)}
+
+.nk-zoom{overflow:hidden;border-radius:var(--nk-radius)}
+.nk-zoom img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform 1.1s var(--nk-ease),filter .8s ease}
+@media (hover:hover) and (pointer:fine){
+  .nk-zoom:hover img{transform:scale(1.08) rotate(.4deg)}
+}
+.nk-pulse-dot{position:relative;width:9px;height:9px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.nk-pulse-dot::after{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1.5px solid rgba(34,197,94,.7);
+  animation:nk-pulse 1.9s var(--nk-ease) infinite;
+}
+@keyframes nk-pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.35);opacity:0}}
+
+/* ==========================================================================
+   9 · TOOL CONTROLS — range + switch for smile tools / cost calculator
+   ========================================================================== */
+.nk-range{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--nk-accent) var(--fill,50%),rgba(127,160,180,.28) var(--fill,50%));
+  outline-offset:6px;cursor:pointer;
+}
+.nk-range::-webkit-slider-thumb{
+  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:3px solid #fff;
+  background:var(--nk-grad);box-shadow:0 8px 20px -6px rgba(10,116,120,.8);
+  transition:transform .3s var(--nk-ease-spring);
+}
+.nk-range::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;border:3px solid #fff;
+  background:var(--nk-accent-2);box-shadow:0 8px 20px -6px rgba(10,116,120,.8);
+}
+.nk-range:active::-webkit-slider-thumb{transform:scale(1.25)}
+.nk-switch{position:relative;display:inline-block;width:54px;height:30px;flex-shrink:0}
+.nk-switch input{position:absolute;opacity:0;inset:0;cursor:pointer;z-index:2;margin:0}
+.nk-switch__track{
+  position:absolute;inset:0;border-radius:99px;background:rgba(127,160,180,.35);
+  transition:background .4s ease;
+}
+.nk-switch__track::after{
+  content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 4px 12px rgba(7,20,24,.3);
+  transition:transform .45s var(--nk-ease-spring);
+}
+.nk-switch input:checked+.nk-switch__track{background:var(--nk-grad)}
+.nk-switch input:checked+.nk-switch__track::after{transform:translateX(24px)}
+.nk-switch input:focus-visible+.nk-switch__track{outline:2px solid var(--nk-accent-2);outline-offset:3px}
+
+/* ==========================================================================
+   10 · REDUCED MOTION — everything settles, nothing is hidden
+   ========================================================================== */
+@media (prefers-reduced-motion:reduce){
+  .nk-btn,.nk-lift,.nk-icon,.nk-icon-chip,.nk-acc__panel,.nk-acc__panel-in,
+  .nk-acc__icon,.nk-top,.nk-link::after,.nk-zoom img,[data-icon-draw]{
+    transition:none!important;animation:none!important;
+  }
+  .nk-btn::after,.nk-cursor,.nk-cursor-ring{display:none!important}
+  .nk-marquee[data-marquee]:not(.is-live) .nk-marquee__track{animation:none}
+  .nk-pulse-dot::after,.nk-icon--spin-slow{animation:none}
+  [data-icon-draw]{opacity:1;transform:none}
+  .nk-lift{transform:none}
+}

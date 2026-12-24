@@ -1,0 +1,181 @@
+/* ════════════════════════════════════════════════════════════════════
+   LANE 40/50 — MOBILE RESPONSIVE + STICKY CALL/DIRECTIONS BAR
+   NK Smile · append AFTER all existing site.css (order = override).
+   Reuses existing .nk-dock markup (Call tel:+919840862273 ·
+   Directions Google Maps · Book) — no new HTML, no duplicate links.
+   Mobile-first intent, expressed as max-width overrides because the
+   shipped sheet is desktop-first; see lane40-mobile.md audit.
+   ════════════════════════════════════════════════════════════════════ */
+
+:root{
+  --nk-bar-h:64px;                                   /* sticky bar height */
+  --nk-safe-b:env(safe-area-inset-bottom,0px);
+  --nk-safe-t:env(safe-area-inset-top,0px);
+  --nk-safe-l:env(safe-area-inset-left,0px);
+  --nk-safe-r:env(safe-area-inset-right,0px);
+  --nk-bar-clear:calc(var(--nk-bar-h) + var(--nk-safe-b) + 22px);
+}
+
+/* ── 1 · GLOBAL MOBILE GUARDS ─────────────────────────────────────── */
+html{
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  scroll-padding-top:calc(var(--nk-header-h,76px) + var(--nk-safe-t) + 12px);
+  scroll-padding-bottom:var(--nk-bar-clear);        /* anchors never hide under bar */
+}
+html,body{overflow-x:clip;max-width:100%}           /* clip (not hidden) keeps position:sticky alive */
+body{-webkit-tap-highlight-color:transparent}
+img,svg,video,iframe,canvas{max-width:100%}
+pre,code{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid>*,.g2>*,.g3>*,.g4>*,.nk-hero__inner>*{min-width:0}   /* grid blow-out killer */
+h1,h2,h3,p,li,a,span{overflow-wrap:break-word}
+a,button,input,select,textarea,label{touch-action:manipulation}  /* no 300ms tap delay / dbl-tap zoom */
+
+/* iOS focus-zoom: inputs must be ≥16px (was font:inherit, body-size dependent) */
+input,select,textarea{font-size:16px}
+
+/* ── 2 · TAP TARGETS (WCAG 2.5.8 / Apple 44pt / Material 48dp) ────── */
+@media (pointer:coarse){
+  .nk-icon-btn,.nk-burger{width:48px;height:48px;min-width:48px;min-height:48px}
+  .nk-nav__link,.nk-mega__col a{min-height:48px}
+  .nk-ghost{display:inline-flex;align-items:center;min-height:48px;padding:10px 6px}
+  .chip{display:inline-flex;align-items:center;min-height:44px}
+  .btn,.nk-cta,.nk-filter,.nk-option,.faq-q{min-height:52px}
+  footer a{padding-block:11px}                      /* was 5px ≈ 32px target */
+  .nk-drawer__nav a{min-height:56px;align-items:center}
+  .nk-drawer__btns a,.nk-drawer__btns button{min-height:56px}
+  .nk-search__results a{min-height:52px}
+  .nk-preloader__skip{min-height:44px}
+}
+
+/* ── 3 · STICKY BOTTOM BAR — .nk-dock becomes an app tab-bar ≤768px ──
+   Call (primary, accent) · Directions (Maps) · Book visit.
+   Pure 2-button variant: add class .nk-dock--duo in HTML (hides Book). */
+@media (max-width:768px){
+  .nk-dock{
+    left:calc(10px + var(--nk-safe-l)); right:calc(10px + var(--nk-safe-r));
+    bottom:calc(10px + var(--nk-safe-b));
+    display:grid; grid-template-columns:1.18fr 1fr 1fr; gap:6px;
+    padding:6px; border-radius:22px; z-index:110;
+    transform:translateY(calc(140% + var(--nk-safe-b)));
+  }
+  .nk-dock.is-in{transform:none}
+  .nk-dock__sep{display:none}
+  .nk-dock__item{
+    flex-direction:column; justify-content:center; gap:3px;
+    min-width:0; min-height:var(--nk-bar-h); padding:8px 4px;
+    border-radius:16px; text-align:center;
+  }
+  .nk-dock__item svg{width:20px;height:20px}
+  .nk-dock__item small{display:none}                 /* label row only — cleaner, taller target */
+  .nk-dock__item b{font-size:12.5px;line-height:1.15;white-space:nowrap}
+  .nk-dock__item--call{background:var(--nk-accent);color:var(--nk-ink)}
+  .nk-dock__item--call svg{stroke:var(--nk-ink)}
+  .nk-dock__item--call b{font-size:11.5px;letter-spacing:.01em}  /* full number, never truncated */
+  .nk-dock__item:active{transform:scale(.97)}
+  .nk-dock__item:focus-visible{outline:2px solid var(--nk-accent);outline-offset:-2px}
+  .nk-dock--duo{grid-template-columns:1.25fr 1fr}
+  .nk-dock--duo .nk-dock__item--book{display:none}
+
+  /* drawer / search open → bar fully out of the way (CSS, no JS dependency) */
+  body.nk-locked .nk-dock{opacity:0;pointer-events:none;
+    transform:translateY(calc(140% + var(--nk-safe-b)))}
+
+  /* content clearance: last section + footer links clear the bar */
+  footer{padding-bottom:calc(56px + var(--nk-bar-clear))}
+  .nk-top{right:calc(14px + var(--nk-safe-r));bottom:calc(var(--nk-bar-clear) + 8px);
+    width:50px;height:50px;z-index:105}              /* was bottom:16px — sat ON the dock */
+}
+@media (max-width:380px){
+  .nk-dock{left:calc(8px + var(--nk-safe-l));right:calc(8px + var(--nk-safe-r));gap:4px;padding:5px}
+  .nk-dock__item b{font-size:12px}
+  .nk-dock__item--call b{font-size:11px}
+  .nk-brand__tamil{display:none}
+}
+/* short landscape phones: slim single-row bar, never eats the viewport */
+@media (max-height:560px) and (orientation:landscape){
+  .nk-dock{grid-template-columns:1.18fr 1fr 1fr}
+  .nk-dock__item{flex-direction:row;min-height:50px;gap:7px}
+  .nk-dock__item svg{width:17px;height:17px}
+}
+@media (hover:none){
+  .nk-dock__item:hover,.nk-cta:hover{transform:none}  /* no sticky-hover states on touch */
+}
+
+/* ── 4 · HEADER + NAV DRAWER ──────────────────────────────────────── */
+.nk-header__inner{
+  padding-left:max(clamp(18px,3.4vw,44px),var(--nk-safe-l));
+  padding-right:max(clamp(18px,3.4vw,44px),var(--nk-safe-r));
+  padding-top:var(--nk-safe-t);
+}
+.nk-brand{min-width:0}
+.nk-brand__type{min-width:0}
+.nk-brand__sub{overflow:hidden;text-overflow:ellipsis}
+.nk-drawer{
+  height:100dvh;                                     /* dvh: no jump when URL bar hides */
+  padding-top:calc(22px + var(--nk-safe-t));
+  padding-bottom:calc(22px + var(--nk-safe-b));
+  padding-left:max(clamp(20px,5vw,34px),var(--nk-safe-l));
+  padding-right:max(clamp(20px,5vw,34px),var(--nk-safe-r));
+  overscroll-behavior:contain;                       /* drawer scroll ≠ page scroll */
+  -webkit-overflow-scrolling:touch;
+}
+@media (max-width:430px){
+  .nk-drawer{width:100dvw;border-left:0}             /* full-screen drawer, premium + roomy */
+  .nk-header__actions{gap:6px}
+  .nk-brand__name{font-size:17px;letter-spacing:.18em}
+}
+.nk-search{padding-top:max(8svh,calc(16px + var(--nk-safe-t)))}
+.nk-search__results{max-height:52dvh;overscroll-behavior:contain}
+
+/* ── 5 · HERO — first viewport on a phone ─────────────────────────── */
+@media (max-width:900px){
+  .nk-hero{padding-bottom:calc(var(--nk-bar-clear) - 10px)}  /* marquee/status clear the bar */
+  .nk-hero__inner{padding-top:calc(var(--nk-header-h,66px) + var(--nk-safe-t) + 20px)}
+  .nk-eyebrow{flex-wrap:wrap;row-gap:6px}
+  .nk-hero__actions{display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+  .nk-hero__actions .nk-cta{width:100%;min-height:56px;justify-content:center;font-size:16px}
+  .nk-hero__actions .nk-ghost{justify-content:center;text-align:center}
+  .nk-status{width:100%;justify-content:center;text-align:center;border-radius:18px}
+  .nk-card{max-width:calc(100% - 8px)}
+}
+@media (max-width:430px){
+  .nk-headline{font-size:clamp(42px,12.6vw,58px)}    /* "STARTS HERE" fits 320px, no clip */
+  .nk-molar{width:min(58vw,260px)}
+  .nk-card{padding:10px 14px;gap:10px}
+  .nk-card__score{font-size:30px}
+  .nk-hud{inset:10px}
+}
+@media (max-width:360px){
+  .nk-headline{font-size:clamp(38px,12.2vw,46px)}
+  .nk-sub{font-size:14.5px}
+  .nk-chip{display:none}                             /* HUD chip crowds the molar at 320–360 */
+}
+
+/* ── 6 · INNER PAGES ──────────────────────────────────────────────── */
+@media (max-width:640px){
+  .page-hero{padding:calc(104px + var(--nk-safe-t)) 0 54px}  /* was clamp(150px…) — dead space */
+  .page-hero h1{font-size:clamp(38px,11vw,54px)}
+  .sec{padding:56px 0}
+  .wrap{width:calc(100% - 36px)}
+  table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain}                  /* tables scroll, page never does */
+  td,th{padding:12px;white-space:nowrap}
+  .steps{grid-template-columns:44px 1fr;gap:14px}
+  .foot-word{font-size:clamp(44px,13vw,64px)}
+  input,select,textarea{min-height:54px}
+}
+@media (max-width:768px){
+  /* perf: glass blur is the #1 mobile jank source — keep it only on bar/drawer/header */
+  .nk-card,.nk-chip,.nk-status{backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:rgba(10,26,32,.82)}
+}
+
+/* ── 7 · MOTION / PRINT ───────────────────────────────────────────── */
+@media (prefers-reduced-motion:reduce){
+  .nk-dock{transition:none;transform:none}           /* bar present instantly, no slide */
+  .nk-dock__item:active{transform:none}
+}
+@media print{
+  .nk-dock,.nk-top,.nk-header,.nk-drawer,.nk-scrim{display:none!important}
+  footer{padding-bottom:24px}
+}

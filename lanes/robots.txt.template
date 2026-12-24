@@ -1,0 +1,5 @@
+# TEMPLATE: copy to site root as robots.txt. Replace BASE if production domain differs.
+User-agent: *
+Allow: /
+
+Sitemap: https://nk-smile-dental-clinic.vercel.app/sitemap.xml
